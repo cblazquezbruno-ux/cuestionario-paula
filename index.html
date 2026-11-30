@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Paula · Cuestionario para tu estructura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="jspdf.umd.min.js"></script>
+<style>
+  :root{
+    --paper:#F5F1EA; --ink:#1D2230; --soft:#5E6472; --line:#DDD5C8;
+    --accent:#2E5E5A; --mark:#E9C9A6; --err:#A23B2A; --card:#FFFCF7;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font:17px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+  .bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+  .bar-in{max-width:680px;margin:0 auto;padding:12px 22px 10px;display:flex;align-items:center;gap:14px}
+  .brand{font:600 15px/1 Fraunces,Georgia,serif;letter-spacing:.2px;white-space:nowrap}
+  .track{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+  .fill{height:100%;width:0;background:var(--accent);transition:width .35s ease}
+  .saved{font-size:12.5px;color:var(--soft);white-space:nowrap;min-width:64px;text-align:right}
+  main{max-width:680px;margin:0 auto;padding:28px 22px 140px}
+  h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.2px;margin:0}
+  h1{font-size:34px;line-height:1.12}
+  h2{font-size:27px;line-height:1.18}
+  .kicker{margin:0 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  .lead{color:var(--soft);margin:10px 0 0}
+  .step-head{padding-bottom:22px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+  .intro p{margin:14px 0}
+  .intro ul{margin:18px 0 0;padding:0;list-style:none}
+  .intro li{padding:12px 0 12px 30px;border-top:1px solid var(--line);position:relative}
+  .intro li:last-child{border-bottom:1px solid var(--line)}
+  .intro li::before{content:"";position:absolute;left:4px;top:21px;width:10px;height:10px;border-radius:50%;background:var(--mark)}
+  .sign{margin-top:22px;font-family:Fraunces,Georgia,serif;font-size:19px}
+  .q{border:0;margin:0;padding:24px 0;border-bottom:1px solid var(--line);min-width:0}
+  .qlabel{display:block;font-weight:600;font-size:17.5px;line-height:1.4;padding:0}
+  legend.qlabel{float:left;width:100%}
+  fieldset.q > .hint, fieldset.q > .chips{clear:both}
+  fieldset.q > .hint{padding-top:6px;margin-top:0}
+  fieldset.q > .chips{padding-top:14px;margin-top:0}
+  .num{display:inline-block;min-width:30px;font:600 13px/1 Figtree,sans-serif;color:var(--accent);vertical-align:2px}
+  .hint{margin:6px 0 0 30px;color:var(--soft);font-size:15px;line-height:1.45}
+  textarea{display:block;width:calc(100% - 30px);margin:12px 0 0 30px;padding:12px 14px;
+    font:inherit;font-size:16.5px;color:var(--ink);background:var(--card);border:1px solid var(--line);
+    border-radius:10px;resize:none;min-height:84px;overflow:hidden;transition:border-color .15s}
+  textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(46,94,90,.15)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0 30px}
+  .chip{position:relative;cursor:pointer}
+  .chip input{position:absolute;opacity:0;pointer-events:none}
+  .chip span{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:999px;
+    background:var(--card);font-size:15.5px;line-height:1.3;transition:background .12s,color .12s,border-color .12s;-webkit-tap-highlight-color:transparent}
+  .chip input:checked + span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .chip input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+
+  .savebar{padding:30px 0 8px}
+  .btn-save{display:block;width:100%;padding:19px 22px;font:600 18px/1 Figtree,sans-serif;border-radius:14px;
+    background:var(--accent);color:#fff;border:0;cursor:pointer}
+  .btn-save:disabled{opacity:.6}
+  .btn-share{display:block;width:100%;margin-top:10px;padding:17px 22px;font:600 17px/1 Figtree,sans-serif;border-radius:14px;background:transparent;color:var(--accent);border:1.5px solid var(--accent);cursor:pointer}
+  .save-status{margin:10px 0 0;text-align:center;font-size:14.5px;color:var(--soft);min-height:22px}
+  .save-status.ok{color:var(--accent)} .save-status.err{color:var(--err)}
+
+  .upload{padding:26px 0 6px;border-bottom:1px solid var(--line)}
+  .btn-upload{display:block;text-align:center;padding:18px;border:1.5px dashed var(--accent);border-radius:14px;
+    color:var(--accent);font-weight:600;cursor:pointer;background:var(--card)}
+  .up-hint{margin-left:0;text-align:center}
+  .foto-lista{list-style:none;margin:14px 0 0;padding:0}
+  .foto-lista li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+  .foto-lista li span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .foto-lista .st{color:var(--soft);white-space:nowrap} .foto-lista .st.ok{color:var(--accent)} .foto-lista .st.err{color:var(--err)}
+
+  .nav{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(to top,var(--paper) 72%,rgba(245,241,234,0));
+    padding:18px 22px calc(16px + env(safe-area-inset-bottom));z-index:4}
+  .nav-in{max-width:680px;margin:0 auto;display:flex;gap:10px;justify-content:space-between}
+  .nav button{font:600 16px/1 Figtree,sans-serif;border-radius:999px;padding:15px 22px;cursor:pointer;border:1px solid var(--ink)}
+  .btn-main{background:var(--ink);color:var(--paper);flex:1;max-width:340px;margin-left:auto}
+  .btn-main.send{background:var(--accent);border-color:var(--accent)!important}
+  .btn-ghost{background:transparent;color:var(--ink)}
+  button:disabled{opacity:.5;cursor:default}
+  .final p{margin:14px 0}
+  .stats{display:flex;gap:28px;margin:0 0 18px;padding:20px 0;border-bottom:1px solid var(--line)}
+  .stats b{display:block;font:600 30px/1 Fraunces,Georgia,serif}
+  .stats small{color:var(--soft);font-size:14px}
+  .empty-list{color:var(--soft);font-size:15px}
+  .msg{margin-top:18px;padding:14px 16px;border-radius:10px;font-size:15.5px}
+  .msg.err{background:#F6E2DC;color:var(--err)}
+  .linkbtn{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;font:inherit;cursor:pointer}
+  .hidden{display:none!important}
+  .aviso{margin:22px 0 6px;padding:4px 0 4px 16px;border-left:3px solid var(--mark);font-size:16.5px}
+  .resumen h3{font:600 20px/1.25 Fraunces,Georgia,serif;margin:30px 0 8px}
+  .resumen ul,.resumen ol{margin:0;padding-left:20px}
+  .resumen li{margin:8px 0;line-height:1.5}
+  .resumen .nota{margin:18px 0 6px}
+  .done h1{margin-top:10px}
+
+  /* Pestaña y panel de Bruno */
+  .tab-bruno{position:fixed;right:0;top:50%;z-index:6;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);
+    background:var(--ink);color:var(--paper);border:0;border-radius:0 9px 9px 0;padding:13px 7px;opacity:.92;
+    font:600 12px/1 Figtree,sans-serif;letter-spacing:.04em;cursor:pointer;white-space:nowrap}
+  .panel{position:fixed;inset:0;z-index:10;background:rgba(29,34,48,.35);display:flex;justify-content:flex-end}
+  .panel-in{width:min(560px,100%);height:100%;background:var(--paper);overflow:auto;padding:22px 22px 60px;box-shadow:-10px 0 40px rgba(0,0,0,.12)}
+  .panel-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+  .panel-top h2{font-size:23px}
+  .x{background:none;border:1px solid var(--line);border-radius:999px;width:38px;height:38px;font-size:18px;cursor:pointer;color:var(--ink)}
+  .pin{display:flex;gap:8px;margin-top:14px}
+  .pin input{flex:1;font:inherit;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);letter-spacing:.2em}
+  .pin button,.p-actions button{font:600 15px/1 Figtree,sans-serif;padding:13px 18px;border-radius:10px;border:0;background:var(--ink);color:var(--paper);cursor:pointer}
+  .p-meta{color:var(--soft);font-size:14.5px;margin:0 0 12px}
+  .p-actions{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+  .p-actions button.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .p-block{margin-top:26px}
+  .p-block h3{font:600 19px/1.25 Fraunces,Georgia,serif;margin:0 0 4px;padding-bottom:8px;border-bottom:1px solid var(--ink)}
+  .p-q{padding:12px 0;border-bottom:1px solid var(--line)}
+  .p-q b{display:block;font-size:14.5px;line-height:1.4;margin-bottom:4px}
+  .p-q div{white-space:pre-wrap;font-size:15.5px}
+  .p-q .vacio{color:#A9A39A}
+  .p-fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:12px}
+  .p-fotos a{display:block;color:var(--ink);text-decoration:none;font-size:13px}
+  .p-fotos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:var(--line);display:block}
+  .p-fotos .pdf{aspect-ratio:1;border-radius:8px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:600}
+
+  @media print{
+    body{background:#fff}
+    body > *:not(#panel){display:none!important}
+    .panel{position:static;background:none;display:block}
+    .panel-in{width:100%;height:auto;overflow:visible;box-shadow:none;padding:0;background:#fff}
+    .x,.p-actions,#p-login{display:none!important}
+    .p-block{break-inside:auto} .p-q{break-inside:avoid}
+    .p-fotos{grid-template-columns:repeat(4,1fr)}
+    .p-q .vacio{display:none}
+  }
+  @media (max-width:420px){
+    body{font-size:16.5px} h1{font-size:29px} h2{font-size:24px}
+    .hint,.chips,textarea{margin-left:0} textarea{width:100%}
+    .num{display:block;margin-bottom:4px}
+  }
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <span class="brand">Bruno</span>
+  <div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div>
+  <span class="saved" id="saved"></span>
+</div></div>
+
+
+<main>
+<form name="cuestionario-paula" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="form" novalidate>
+  <input type="hidden" name="form-name" value="cuestionario-paula">
+  <input type="hidden" name="subject" value="Cuestionario de Paula · cambios guardados">
+  <input type="hidden" name="enviado_en" id="enviado_en" value="">
+  <p class="hidden"><label>No rellenar: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+  <section class="step intro" data-step="0">
+    <p class="kicker">Para Paula</p>
+    <h1>Vamos a ordenarlo todo, paso a paso</h1>
+    <p>Con lo que me contaste en la llamada ya tengo mucho. Esto es lo que me falta para montarte la estructura de tu marca personal y de Neuro Match: temas, guiones base, bio, un plan ideal y un plan mínimo para que no te agobies.</p>
+    <ul>
+      <li><b>Al final pulsas «Descargar informe»</b> y te sale un PDF con todo. Me lo mandas por WhatsApp y listo.</li>
+      <li><b>Puedes dejarlo a medias</b> y seguir otro día desde el mismo enlace y el mismo móvil: lo que escribas se queda ahí.</li>
+      <li><b>Escribe como hablas.</b> Frases sueltas valen. Si te resulta más cómodo, dicta con el micrófono del teclado.</li>
+      <li><b>Si algo no lo sabes</b>, pon «no lo sé» o sáltatelo. Nada es obligatorio.</li>
+      <li><b>Primero verás un resumen</b> de lo que he recogido de ti y de tus proyectos, para que me corrijas lo que no esté bien.</li>
+      <li><b>Las fotos que me ibas a pasar</b> (el Canvas, tus notas, logos que te gusten) súbelas en el último bloque y van dentro del informe.</li>
+    </ul>
+    <p>Son 9 bloques cortos. Calcula unos 30–40 minutos, mejor con calma.</p>
+    <p class="sign">Bruno</p>
+  </section>
+
+  <section class="step" data-step="1" hidden>
+  <header class="step-head">
+    <p class="kicker">Bloque 1 de 9</p>
+    <h2>Lo que he visto hasta ahora</h2>
+    
+  </header>
+    <div class="aviso">
+    <b>Esto todavía no es tu estructura.</b> Es un resumen de lo que he recogido de nuestra llamada y de tus redes, para que me corrijas lo que no esté bien o falte. La estructura de verdad te la monto con tus respuestas a este cuestionario.
+  </div>
+
+  <div class="resumen">
+    <h3>Tú</h3>
+    <ul>
+      <li>Te presentas como coach somática (sistema nervioso y teoría polivagal) y acompañas a mamás de hijxs autistas a criar desde la seguridad y la conexión.</li>
+      <li>Tu enfoque: no centrarte en lo que le pasa al niño, sino en cómo se puede regular a partir de la relación de la madre con el autismo de su hijo.</li>
+      <li>Eres la fundadora y la cara visible de Neuro Match, que nace de tu experiencia familiar.</li>
+      <li>Tienes tu trabajo, así que no necesitas monetizar ya. Prefieres ir más despacio y con una base sólida.</li>
+    </ul>
+
+    <h3>Tu marca personal (@paula_maturanam)</h3>
+    <ul>
+      <li>Unos 600 seguidores y 64 publicaciones. Ya tienes vídeos (tipo pódcast con micrófono), «Sintonizando con sus Galaxias» y un enlace a YouTube en la bio.</li>
+      <li>Temas que me propusiste: cómo manejar las crisis, cómo regular el sistema nervioso cuando la madre se siente desbordada y cómo se genera el vínculo.</li>
+      <li>Ya tienes hecho: el Canvas, el análisis de las cuentas de referencia y tu diferencial claro.</li>
+      <li>Pendiente: las 4P y los 3 vídeos de prueba.</li>
+      <li>Lo que más te cuesta: saber qué decir, el guion y el gancho. Todavía no has editado vídeo.</li>
+    </ul>
+
+    <h3>Neuro Match (@neuro_match)</h3>
+    <ul>
+      <li>Plataforma social para niños y jóvenes autistas que conecta por intereses profundos (monotropismo, hiperfoco), con una persona o un colectivo, y crea comunidades temáticas.</li>
+      <li>Estáis validando la idea con entrevistas a familias y profesionales.</li>
+      <li>La web permite registrarse (la persona y su apoderado), pero el match todavía no está activo. Tenéis unas 60 familias interesadas con su correo y queréis lanzar en el primer semestre de 2027.</li>
+      <li>Equipo de tres, sin cobrar: tú, tu hermano (ha hecho la plataforma con IA) y tu cuñada (ingeniería y marketing). Ellos están en Brasil y van a venir a Chile.</li>
+      <li>Tenéis un primer acercamiento con una universidad para tener apoyo institucional, y estáis postulando a financiamiento público, que pide modelo de negocio y un vídeo pitch.</li>
+      <li>Modelo de negocio: tus socios necesitan que sea un negocio; tú pones por delante el impacto social. Hay ideas como sumar otros socios o abrir la plataforma a mentores y profesionales.</li>
+      <li>Competencia: no hay una plataforma que haga lo mismo, pero sí iniciativas parecidas que todavía estás revisando.</li>
+    </ul>
+
+    <h3>Lo que he visto en el Instagram de Neuro Match</h3>
+    <ul>
+      <li>Hay publicaciones del año pasado; luego dejasteis de publicar para centraros en validar.</li>
+      <li>Cada publicación tiene un estilo distinto (beige, verde, morado, azul…) y aparecen dos logos diferentes. El logo actual salió de Canva y no hay identidad visual definida.</li>
+      <li>En unas publicaciones pone neuro-match.cl y en otras neuromatch.cl.</li>
+      <li>Idea que comentamos: hacer vídeos que cuenten el proceso, la historia familiar y quizá a tu hijo con su interés (pendiente decidir si aparece y cómo).</li>
+    </ul>
+
+    <h3>Lo que he visto en la web (neuro-match.cl)</h3>
+    <ul>
+      <li>Está bien planteada: explica el funcionamiento en dos pasos (eliges tu tema y te mostramos quién lo comparte), cuenta tu historia como madre («El aislamiento no es parte del autismo, sino un desafío pendiente del entorno») y explica la seguridad: el nombre no lo ve cualquiera, un adulto acompaña a los menores y hay personas cuidando el espacio.</li>
+      <li>Hay dos accesos: «Soy apoderado» (con correo, y crear cuenta) y «Soy miembro» (con un usuario que da el equipo; de 13 a 17 años con ayuda del apoderado, de 18 a 19 solo). Es decir, la web habla de adolescentes, y el Instagram de «niños y jóvenes».</li>
+      <li>En el equipo aparecen Paula Maturana (fundadora), Daniel Maturana (IA y producto) y Macarena Fritz (narrativa y alianzas).</li>
+      <li>Tiene un apartado para colegios y organizaciones, un formulario para dejar el correo y cuatro logos (EduSafe, InclusiveNet, NeuroPath, SocialGrow).</li>
+      <li>La web usa una línea verde y limpia que no se parece a lo que hay publicado en Instagram, y escribe «NeuroMatch» junto, mientras que en otros sitios aparece «Neuro Match».</li>
+    </ul>
+
+    <h3>Cómo lo podríamos ir enfocando (muy básico)</h3>
+    <ol>
+      <li><b>La base:</b> quién eres, a quién le habla cada cuenta y cómo se conectan las dos.</li>
+      <li><b>Neuro Match hasta el lanzamiento:</b> contar el proceso (por qué nace, el equipo, los avances), ir sumando familias a la lista de espera, una imagen coherente y el vídeo pitch.</li>
+      <li><b>Tu marca personal en paralelo</b>, a un ritmo que puedas mantener: un plan ideal y un plan mínimo, con temas y guiones base.</li>
+      <li><b>Vídeos compartidos</b> entre las dos cuentas, por ejemplo el de cómo nació el proyecto, publicado en colaboración.</li>
+      <li><b>Más adelante:</b> la campaña de lanzamiento de la app.</li>
+    </ol>
+    <p class="hint nota">Repito: esto es solo una primera idea para que veas hacia dónde vamos. Lo concreto lo decidimos con tus respuestas.</p>
+  </div>
+
+  <div class="q">
+  <label class="qlabel" for="f-correcciones"><span class="num">01</span>¿Hay algo de este resumen que no sea así, que esté desactualizado o que quieras matizar?</label>
+  <p class="hint" id="h-correcciones">Escribe aquí lo que corregirías. Si está todo bien, pon «todo bien».</p>
+  <textarea id="f-correcciones" name="correcciones" rows="3" aria-describedby="h-correcciones"></textarea>
+</div>
+</section>
+<section class="step" data-step="2" hidden>
+  <header class="step-head">
+    <p class="kicker">Bloque 2 de 9</p>
+    <h2>Tú, la base de todo</h2>
+    <p class="lead">Lo que va a dar fuerza a los dos proyectos es tu historia y tu experiencia. Empezamos por ahí.</p>
+  </header>
+  
+  <div class="q">
+  <label class="qlabel" for="f-trabajo"><span class="num">02</span>En tu Instagram pones «Coach Somática | Sistema Nervioso | Teoría Polivagal». ¿Qué formación tienes exactamente y a qué te dedicas hoy en tu trabajo?</label>
+  <p class="hint" id="h-trabajo">Dónde te formaste, cuándo, años de experiencia, con quién has trabajado. Esto es lo que te da autoridad en los vídeos.</p>
+  <textarea id="f-trabajo" name="trabajo" rows="3" aria-describedby="h-trabajo"></textarea>
+</div><fieldset class="q">
+  <legend class="qlabel"><span class="num">03</span>¿Puedes hablar de tu trabajo actual en redes?</legend>
+  
+  <div class="chips">
+    <label class="chip"><input type="radio" name="trabajo_publico" value="Sí, sin problema"><span>Sí, sin problema</span></label>
+    <label class="chip"><input type="radio" name="trabajo_publico" value="Sí, pero sin decir dónde trabajo"><span>Sí, pero sin decir dónde trabajo</span></label>
+    <label class="chip"><input type="radio" name="trabajo_publico" value="Prefiero que no"><span>Prefiero que no</span></label>
+  </div>
+</fieldset><div class="q">
+  <label class="qlabel" for="f-ya_hecho"><span class="num">04</span>Lo que ya tienes hecho: ¿qué es «Sintonizando con sus Galaxias», qué hay en tu canal de YouTube, de dónde salen los vídeos con micrófono y qué son tus destacados (B connect, Insar 2022…)?</label>
+  <p class="hint" id="h-ya_hecho">Cuéntame qué es cada cosa y si sigue activa. Así aprovecho todo lo que ya tienes en vez de empezar de cero.</p>
+  <textarea id="f-ya_hecho" name="ya_hecho" rows="3" aria-describedby="h-ya_hecho"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-historia"><span class="num">05</span>¿Qué parte de tu historia personal con la neurodivergencia quieres contar en público?</label>
+  <p class="hint" id="h-historia">Solo lo que tú quieras compartir: cómo empezó todo, qué te cambió, por qué te dedicas a esto.</p>
+  <textarea id="f-historia" name="historia" rows="3" aria-describedby="h-historia"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-hijo"><span class="num">06</span>Tu hijo: ¿qué edad tiene y cuál es ese interés profundo o pasión que tiene?</label>
+  <p class="hint" id="h-hijo">Opcional. Me sirve para pensar vídeos de Neuro Match que nazcan de algo real.</p>
+  <textarea id="f-hijo" name="hijo" rows="3" aria-describedby="h-hijo"></textarea>
+</div><fieldset class="q">
+  <legend class="qlabel"><span class="num">07</span>¿Cómo te sientes con que tu hijo aparezca en los vídeos?</legend>
+  
+  <div class="chips">
+    <label class="chip"><input type="radio" name="hijo_aparece" value="Con cara, sin problema"><span>Con cara, sin problema</span></label>
+    <label class="chip"><input type="radio" name="hijo_aparece" value="Sin cara (manos, de espaldas, su voz, sus cosas)"><span>Sin cara (manos, de espaldas, su voz, sus cosas)</span></label>
+    <label class="chip"><input type="radio" name="hijo_aparece" value="Prefiero que no aparezca"><span>Prefiero que no aparezca</span></label>
+    <label class="chip"><input type="radio" name="hijo_aparece" value="Lo tengo que pensar o consultar"><span>Lo tengo que pensar o consultar</span></label>
+  </div>
+</fieldset><fieldset class="q">
+  <legend class="qlabel"><span class="num">08</span>¿Cuánto tiempo real a la semana puedes dedicar al contenido, sumando los dos proyectos?</legend>
+  
+  <div class="chips">
+    <label class="chip"><input type="radio" name="tiempo" value="Menos de 2 h"><span>Menos de 2 h</span></label>
+    <label class="chip"><input type="radio" name="tiempo" value="2 a 4 h"><span>2 a 4 h</span></label>
+    <label class="chip"><input type="radio" name="tiempo" value="4 a 6 h"><span>4 a 6 h</span></label>
+    <label class="chip"><input type="radio" name="tiempo" value="Más de 6 h"><span>Más de 6 h</span></label>
+  </div>
+</fieldset><div class="q">
+  <label class="qlabel" for="f-cuando_grabar"><span class="num">09</span>¿Qué días o momentos tienes para grabar?</label>
+  <p class="hint" id="h-cuando_grabar">Ej.: sábados por la mañana, entre semana después de las 19:00…</p>
+  <textarea id="f-cuando_grabar" name="cuando_grabar" rows="3" aria-describedby="h-cuando_grabar"></textarea>
+</div><fieldset class="q">
+  <legend class="qlabel"><span class="num">10</span>¿Qué es lo que más te frena al hacer un vídeo?</legend>
+  <p class="hint">Puedes marcar varias.</p>
+  <div class="chips">
+    <label class="chip"><input type="checkbox" name="bloqueos[]" value="Saber qué decir"><span>Saber qué decir</span></label>
+    <label class="chip"><input type="checkbox" name="bloqueos[]" value="El gancho del principio"><span>El gancho del principio</span></label>
+    <label class="chip"><input type="checkbox" name="bloqueos[]" value="Tardo mucho en escribir el guion"><span>Tardo mucho en escribir el guion</span></label>
+    <label class="chip"><input type="checkbox" name="bloqueos[]" value="Verme o escucharme"><span>Verme o escucharme</span></label>
+    <label class="chip"><input type="checkbox" name="bloqueos[]" value="Editar"><span>Editar</span></label>
+    <label class="chip"><input type="checkbox" name="bloqueos[]" value="Ser constante"><span>Ser constante</span></label>
+    <label class="chip"><input type="checkbox" name="bloqueos[]" value="Otra cosa"><span>Otra cosa</span></label>
+  </div>
+</fieldset><fieldset class="q">
+  <legend class="qlabel"><span class="num">11</span>¿Con qué cuentas para grabar?</legend>
+  <p class="hint">Puedes marcar varias.</p>
+  <div class="chips">
+    <label class="chip"><input type="checkbox" name="material[]" value="Móvil"><span>Móvil</span></label>
+    <label class="chip"><input type="checkbox" name="material[]" value="Micrófono"><span>Micrófono</span></label>
+    <label class="chip"><input type="checkbox" name="material[]" value="Trípode"><span>Trípode</span></label>
+    <label class="chip"><input type="checkbox" name="material[]" value="Aro de luz"><span>Aro de luz</span></label>
+    <label class="chip"><input type="checkbox" name="material[]" value="Mi rincón con buena luz"><span>Mi rincón con buena luz</span></label>
+    <label class="chip"><input type="checkbox" name="material[]" value="Ordenador para editar"><span>Ordenador para editar</span></label>
+  </div>
+</fieldset>
+</section>
+<section class="step" data-step="3" hidden>
+  <header class="step-head">
+    <p class="kicker">Bloque 3 de 9</p>
+    <h2>Tu marca personal: a quién ayudas y cómo</h2>
+    <p class="lead">Con esto te monto la bio, el mensaje principal y el camino hacia tu mentoría.</p>
+  </header>
+  
+  <div class="q">
+  <label class="qlabel" for="f-frase"><span class="num">12</span>Tu bio dice «Acompaño a mamás de hijxs autistas a criar desde la seguridad y la conexión». ¿Lo sigues sintiendo así? ¿Qué cambiarías o añadirías?</label>
+  <p class="hint" id="h-frase">Aunque no te salga perfecto. Luego lo pulimos juntos.</p>
+  <textarea id="f-frase" name="frase" rows="3" aria-describedby="h-frase"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-cliente_ideal"><span class="num">13</span>Describe a la madre (o familia) a la que más quieres ayudar</label>
+  <p class="hint" id="h-cliente_ideal">Su edad, la edad de su hijo, si el diagnóstico es reciente, país, cómo es su día a día y cómo se siente.</p>
+  <textarea id="f-cliente_ideal" name="cliente_ideal" rows="3" aria-describedby="h-cliente_ideal"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-frases_literales"><span class="num">14</span>¿Qué frases te dicen esas madres, tal cual las dicen?</label>
+  <p class="hint" id="h-frases_literales">Ej.: «estoy agotada», «no sé qué hacer cuando le da una crisis», «siento que lo hago todo mal». Esto vale oro para los ganchos.</p>
+  <textarea id="f-frases_literales" name="frases_literales" rows="3" aria-describedby="h-frases_literales"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-mentoria"><span class="num">15</span>Tu servicio de mentoría o coaching: ¿cómo funciona hoy o cómo te lo imaginas?</label>
+  <p class="hint" id="h-mentoria">Individual o grupal, online o presencial, cuántas sesiones, cuánto dura, qué consigue la madre al terminar y, si lo tienes pensado, el precio.</p>
+  <textarea id="f-mentoria" name="mentoria" rows="3" aria-describedby="h-mentoria"></textarea>
+</div><fieldset class="q">
+  <legend class="qlabel"><span class="num">16</span>¿Has acompañado ya a alguna madre con este enfoque?</legend>
+  
+  <div class="chips">
+    <label class="chip"><input type="radio" name="clientas" value="Todavía no"><span>Todavía no</span></label>
+    <label class="chip"><input type="radio" name="clientas" value="Sí, alguna gratis o de prueba"><span>Sí, alguna gratis o de prueba</span></label>
+    <label class="chip"><input type="radio" name="clientas" value="Sí, alguna de pago"><span>Sí, alguna de pago</span></label>
+    <label class="chip"><input type="radio" name="clientas" value="Sí, varias"><span>Sí, varias</span></label>
+  </div>
+</fieldset><div class="q">
+  <label class="qlabel" for="f-resultados"><span class="num">17</span>Si ya lo has hecho: ¿qué cambió en esas madres? ¿Tienes algún mensaje o testimonio?</label>
+  <p class="hint" id="h-resultados">Opcional.</p>
+  <textarea id="f-resultados" name="resultados" rows="3" aria-describedby="h-resultados"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-diferencial"><span class="num">18</span>¿Qué haces tú que no hacen otras cuentas, como la de Sonia? Explícalo como se lo dirías a una madre.</label>
+  
+  <textarea id="f-diferencial" name="diferencial" rows="3"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-referentes"><span class="num">19</span>Las cuentas que analizaste como referencia: pon el @ y qué te gusta de cada una</label>
+  
+  <textarea id="f-referentes" name="referentes" rows="3"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-no_quiero"><span class="num">20</span>¿Qué NO quieres ser o parecer en redes?</label>
+  <p class="hint" id="h-no_quiero">Ej.: demasiado técnica, coach de frases motivadoras, dramática, vendedora…</p>
+  <textarea id="f-no_quiero" name="no_quiero" rows="3" aria-describedby="h-no_quiero"></textarea>
+</div><fieldset class="q">
+  <legend class="qlabel"><span class="num">21</span>¿Qué quieres conseguir con tu marca personal en los próximos 12 meses?</legend>
+  <p class="hint">Puedes marcar varias.</p>
+  <div class="chips">
+    <label class="chip"><input type="checkbox" name="objetivo_personal[]" value="Clientas para mi mentoría"><span>Clientas para mi mentoría</span></label>
+    <label class="chip"><input type="checkbox" name="objetivo_personal[]" value="Una comunidad de madres"><span>Una comunidad de madres</span></label>
+    <label class="chip"><input type="checkbox" name="objetivo_personal[]" value="Que me reconozcan como referente (charlas, colaboraciones)"><span>Que me reconozcan como referente (charlas, colaboraciones)</span></label>
+    <label class="chip"><input type="checkbox" name="objetivo_personal[]" value="Dar visibilidad a Neuro Match"><span>Dar visibilidad a Neuro Match</span></label>
+    <label class="chip"><input type="checkbox" name="objetivo_personal[]" value="Lanzar un curso, taller o libro"><span>Lanzar un curso, taller o libro</span></label>
+    <label class="chip"><input type="checkbox" name="objetivo_personal[]" value="Otro"><span>Otro</span></label>
+  </div>
+</fieldset><div class="q">
+  <label class="qlabel" for="f-objetivo_personal_detalle"><span class="num">22</span>Si tuvieras que ponerle un número o una meta concreta, ¿cuál sería?</label>
+  <p class="hint" id="h-objetivo_personal_detalle">Ej.: 5 mentorías al mes, 3.000 seguidoras, dar 2 charlas…</p>
+  <textarea id="f-objetivo_personal_detalle" name="objetivo_personal_detalle" rows="3" aria-describedby="h-objetivo_personal_detalle"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-redes_personal"><span class="num">23</span>Además de Instagram, ¿qué otras redes usas (YouTube, TikTok, LinkedIn…)? ¿En cuál te gustaría centrarte?</label>
+  
+  <textarea id="f-redes_personal" name="redes_personal" rows="3"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-canvas_personal"><span class="num">24</span>Lo principal de tu Business Model Canvas personal</label>
+  <p class="hint" id="h-canvas_personal">Pega aquí lo que tengas. Si está en papel, súbele una foto en el último bloque (Fotos) y pon «te lo subí».</p>
+  <textarea id="f-canvas_personal" name="canvas_personal" rows="3" aria-describedby="h-canvas_personal"></textarea>
+</div>
+</section>
+<section class="step" data-step="4" hidden>
+  <header class="step-head">
+    <p class="kicker">Bloque 4 de 9</p>
+    <h2>Temas y contenido de tu marca</h2>
+    <p class="lead">Aquí salen los temas y los guiones base. Cuantas más ideas sueltes, más material tengo.</p>
+  </header>
+  
+  <div class="q">
+  <label class="qlabel" for="f-temas"><span class="num">25</span>Además de lo que me contaste (las crisis, regular el sistema nervioso cuando la madre está desbordada, el vínculo), ¿de qué más podrías hablar?</label>
+  <p class="hint" id="h-temas">Escribe todo lo que se te ocurra, un tema por línea.</p>
+  <textarea id="f-temas" name="temas" rows="3" aria-describedby="h-temas"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-preguntas_frecuentes"><span class="num">26</span>¿Qué preguntas te hacen siempre las madres o las familias?</label>
+  
+  <textarea id="f-preguntas_frecuentes" name="preguntas_frecuentes" rows="3"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-mitos"><span class="num">27</span>¿Qué ideas o consejos que circulan sobre el autismo te parecen equivocados o te molestan?</label>
+  <p class="hint" id="h-mitos">Las opiniones claras funcionan muy bien en redes.</p>
+  <textarea id="f-mitos" name="mitos" rows="3" aria-describedby="h-mitos"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-historias"><span class="num">28</span>Momentos o historias (tuyas o de familias, sin nombres) que podrías contar</label>
+  
+  <textarea id="f-historias" name="historias" rows="3"></textarea>
+</div><fieldset class="q">
+  <legend class="qlabel"><span class="num">29</span>¿Qué formatos te ves haciendo?</legend>
+  <p class="hint">Puedes marcar varias.</p>
+  <div class="chips">
+    <label class="chip"><input type="checkbox" name="formatos[]" value="Hablar a cámara con un consejo corto"><span>Hablar a cámara con un consejo corto</span></label>
+    <label class="chip"><input type="checkbox" name="formatos[]" value="Contar historias"><span>Contar historias</span></label>
+    <label class="chip"><input type="checkbox" name="formatos[]" value="Enseñar el día a día o el proceso"><span>Enseñar el día a día o el proceso</span></label>
+    <label class="chip"><input type="checkbox" name="formatos[]" value="Responder preguntas de seguidoras"><span>Responder preguntas de seguidoras</span></label>
+    <label class="chip"><input type="checkbox" name="formatos[]" value="Carruseles (texto e imagen)"><span>Carruseles (texto e imagen)</span></label>
+    <label class="chip"><input type="checkbox" name="formatos[]" value="Directos"><span>Directos</span></label>
+    <label class="chip"><input type="checkbox" name="formatos[]" value="Charlas o entrevistas con profesionales"><span>Charlas o entrevistas con profesionales</span></label>
+  </div>
+</fieldset><fieldset class="q">
+  <legend class="qlabel"><span class="num">30</span>¿Cómo quieres sonar?</legend>
+  
+  <div class="chips">
+    <label class="chip"><input type="radio" name="tono" value="Cercana, como una amiga que sabe"><span>Cercana, como una amiga que sabe</span></label>
+    <label class="chip"><input type="radio" name="tono" value="Divulgadora: con base, pero sencillo"><span>Divulgadora: con base, pero sencillo</span></label>
+    <label class="chip"><input type="radio" name="tono" value="Más profesional y técnica"><span>Más profesional y técnica</span></label>
+    <label class="chip"><input type="radio" name="tono" value="Una mezcla"><span>Una mezcla</span></label>
+  </div>
+</fieldset><fieldset class="q">
+  <legend class="qlabel"><span class="num">31</span>¿Y el humor?</legend>
+  
+  <div class="chips">
+    <label class="chip"><input type="radio" name="humor" value="Sí, me sale natural"><span>Sí, me sale natural</span></label>
+    <label class="chip"><input type="radio" name="humor" value="Un poco"><span>Un poco</span></label>
+    <label class="chip"><input type="radio" name="humor" value="Mejor no"><span>Mejor no</span></label>
+  </div>
+</fieldset>
+</section>
+<section class="step" data-step="5" hidden>
+  <header class="step-head">
+    <p class="kicker">Bloque 5 de 9</p>
+    <h2>Neuro Match: el proyecto</h2>
+    <p class="lead">Quiero entender la plataforma como la vería una familia, para poder contarla en vídeo.</p>
+  </header>
+  
+  <div class="q">
+  <label class="qlabel" for="f-usuarios"><span class="num">32</span>La web habla de miembros de 13 a 19 años y el Instagram de «niños y jóvenes». ¿Cuál es la franja de edad real? ¿Está abierta también a otras neurodivergencias además del autismo?</label>
+  
+  <textarea id="f-usuarios" name="usuarios" rows="3"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-ejemplo_match"><span class="num">33</span>Cuéntame un ejemplo inventado de principio a fin</label>
+  <p class="hint" id="h-ejemplo_match">Ej.: «Tomás, 13 años, le apasionan los trenes. Su mamá lo registra, rellena… y la app lo conecta con…». Así entiendo la experiencia real.</p>
+  <textarea id="f-ejemplo_match" name="ejemplo_match" rows="3" aria-describedby="h-ejemplo_match"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-colectivos"><span class="num">34</span>Cuando dices que hace match con «un colectivo», ¿qué tipo de colectivo es?</label>
+  <p class="hint" id="h-colectivos">Clubes, fundaciones, colegios, grupos de un mismo interés…</p>
+  <textarea id="f-colectivos" name="colectivos" rows="3" aria-describedby="h-colectivos"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-problema"><span class="num">35</span>¿Qué problema le resuelve a la persona neurodivergente? ¿Y a su familia?</label>
+  
+  <textarea id="f-problema" name="problema" rows="3"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-validacion"><span class="num">36</span>La validación: ¿cuántas entrevistas habéis hecho, con quién y qué habéis aprendido?</label>
+  <p class="hint" id="h-validacion">Lo que más se repetía y lo que más te sorprendió.</p>
+  <textarea id="f-validacion" name="validacion" rows="3" aria-describedby="h-validacion"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-familias"><span class="num">37</span>Las 60 familias interesadas: ¿cómo llegaron, qué se les dijo y se les ha vuelto a escribir desde entonces?</label>
+  
+  <textarea id="f-familias" name="familias" rows="3"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-plataforma"><span class="num">38</span>¿Qué funciona hoy en la web/app y qué falta para lanzar?</label>
+  
+  <textarea id="f-plataforma" name="plataforma" rows="3"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-lanzamiento"><span class="num">39</span>¿En qué mes del primer semestre de 2027 os gustaría lanzar? ¿Hay algo que condicione la fecha?</label>
+  <p class="hint" id="h-lanzamiento">Ej.: la resolución de un fondo, la universidad, que la plataforma esté lista…</p>
+  <textarea id="f-lanzamiento" name="lanzamiento" rows="3" aria-describedby="h-lanzamiento"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-competencia"><span class="num">40</span>Iniciativas parecidas que conozcas (nombre o enlace) y en qué se diferencia Neuro Match</label>
+  
+  <textarea id="f-competencia" name="competencia" rows="3"></textarea>
+</div>
+</section>
+<section class="step" data-step="6" hidden>
+  <header class="step-head">
+    <p class="kicker">Bloque 6 de 9</p>
+    <h2>Neuro Match: negocio, fondos y equipo</h2>
+    <p class="lead">Esto me ayuda con el pitch y con qué contar en redes para dar credibilidad.</p>
+  </header>
+  
+  <div class="q">
+  <label class="qlabel" for="f-modelo"><span class="num">41</span>¿Qué modelo de negocio tenéis hoy, aunque sea en borrador?</label>
+  <p class="hint" id="h-modelo">Quién paga, cuánto, qué es gratis, membresías, colegios o instituciones, la parte de mentores y profesionales…</p>
+  <textarea id="f-modelo" name="modelo" rows="3" aria-describedby="h-modelo"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-gratis_vs_pago"><span class="num">42</span>Para ti, ¿qué debería ser siempre gratis para las familias? ¿Y qué te parecería bien cobrar?</label>
+  <p class="hint" id="h-gratis_vs_pago">Así buscamos un punto que os encaje a ti y a tus socios.</p>
+  <textarea id="f-gratis_vs_pago" name="gratis_vs_pago" rows="3" aria-describedby="h-gratis_vs_pago"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-fondos"><span class="num">43</span>Fondos a los que estáis postulando: nombre, fecha límite y qué piden</label>
+  <p class="hint" id="h-fondos">Sobre todo el del vídeo pitch: cuánto tiene que durar, cuándo se entrega y qué tiene que contar.</p>
+  <textarea id="f-fondos" name="fondos" rows="3" aria-describedby="h-fondos"></textarea>
+</div><fieldset class="q">
+  <legend class="qlabel"><span class="num">44</span>El vídeo pitch, ¿cómo va?</legend>
+  
+  <div class="chips">
+    <label class="chip"><input type="radio" name="pitch_estado" value="No lo he empezado"><span>No lo he empezado</span></label>
+    <label class="chip"><input type="radio" name="pitch_estado" value="Tengo ideas o un guion a medias"><span>Tengo ideas o un guion a medias</span></label>
+    <label class="chip"><input type="radio" name="pitch_estado" value="Tengo una versión grabada"><span>Tengo una versión grabada</span></label>
+    <label class="chip"><input type="radio" name="pitch_estado" value="Ya está entregado"><span>Ya está entregado</span></label>
+  </div>
+</fieldset><div class="q">
+  <label class="qlabel" for="f-universidad"><span class="num">45</span>La universidad: ¿cuál es, en qué punto está ese acercamiento y qué apoyo os podría dar?</label>
+  
+  <textarea id="f-universidad" name="universidad" rows="3"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-colegios"><span class="num">46</span>La web tiene un apartado para colegios y organizaciones. ¿Qué les ofrecéis? ¿Hay alguno interesado o en conversaciones?</label>
+  
+  <textarea id="f-colegios" name="colegios" rows="3"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-logos_web"><span class="num">47</span>En la web aparecen EduSafe, InclusiveNet, NeuroPath y SocialGrow. ¿Son aliados reales o están de ejemplo?</label>
+  <p class="hint" id="h-logos_web">Si son de ejemplo, hay que quitarlos antes de mover la web.</p>
+  <textarea id="f-logos_web" name="logos_web" rows="3" aria-describedby="h-logos_web"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-equipo"><span class="num">48</span>El equipo: en la web salen Daniel Maturana (IA y producto) y Macarena Fritz (narrativa y alianzas). ¿Qué hace de verdad cada uno, incluida tú, y cuánto tiempo puede dedicarle?</label>
+  
+  <textarea id="f-equipo" name="equipo" rows="3"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-socios_chile"><span class="num">49</span>¿Cuándo vienen tus socios a Chile y cuánto tiempo se quedan?</label>
+  <p class="hint" id="h-socios_chile">Puede ser un buen momento para grabar juntos.</p>
+  <textarea id="f-socios_chile" name="socios_chile" rows="3" aria-describedby="h-socios_chile"></textarea>
+</div><fieldset class="q">
+  <legend class="qlabel"><span class="num">50</span>¿Quién puede salir en los vídeos de Neuro Match?</legend>
+  <p class="hint">Puedes marcar varias.</p>
+  <div class="chips">
+    <label class="chip"><input type="checkbox" name="caras[]" value="Yo"><span>Yo</span></label>
+    <label class="chip"><input type="checkbox" name="caras[]" value="Mi hermano"><span>Mi hermano</span></label>
+    <label class="chip"><input type="checkbox" name="caras[]" value="Mi cuñada"><span>Mi cuñada</span></label>
+    <label class="chip"><input type="checkbox" name="caras[]" value="Mi hijo (según lo que respondiste antes)"><span>Mi hijo (según lo que respondiste antes)</span></label>
+    <label class="chip"><input type="checkbox" name="caras[]" value="Familias que acepten"><span>Familias que acepten</span></label>
+    <label class="chip"><input type="checkbox" name="caras[]" value="Profesionales aliados"><span>Profesionales aliados</span></label>
+  </div>
+</fieldset>
+</section>
+<section class="step" data-step="7" hidden>
+  <header class="step-head">
+    <p class="kicker">Bloque 7 de 9</p>
+    <h2>Neuro Match: redes e imagen</h2>
+    <p class="lead">Para el plan de vídeos hasta el lanzamiento y para darle una vuelta a la imagen.</p>
+  </header>
+  
+  <fieldset class="q">
+  <legend class="qlabel"><span class="num">51</span>¿Para qué queréis las redes de Neuro Match hasta el lanzamiento?</legend>
+  <p class="hint">Puedes marcar varias.</p>
+  <div class="chips">
+    <label class="chip"><input type="checkbox" name="objetivo_redes_nm[]" value="Que crezca la lista de espera"><span>Que crezca la lista de espera</span></label>
+    <label class="chip"><input type="checkbox" name="objetivo_redes_nm[]" value="Dar credibilidad ante fondos y aliados"><span>Dar credibilidad ante fondos y aliados</span></label>
+    <label class="chip"><input type="checkbox" name="objetivo_redes_nm[]" value="Crear comunidad antes de lanzar"><span>Crear comunidad antes de lanzar</span></label>
+    <label class="chip"><input type="checkbox" name="objetivo_redes_nm[]" value="Atraer profesionales y mentores"><span>Atraer profesionales y mentores</span></label>
+    <label class="chip"><input type="checkbox" name="objetivo_redes_nm[]" value="Otro"><span>Otro</span></label>
+  </div>
+</fieldset><div class="q">
+  <label class="qlabel" for="f-publico_nm"><span class="num">52</span>¿A quién le hablan las redes de Neuro Match, por orden de importancia?</label>
+  <p class="hint" id="h-publico_nm">Familias, personas neurodivergentes adultas, profesionales, instituciones…</p>
+  <textarea id="f-publico_nm" name="publico_nm" rows="3" aria-describedby="h-publico_nm"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-hitos"><span class="num">53</span>¿Qué va a pasar en los próximos 3 a 6 meses que podamos contar?</label>
+  <p class="hint" id="h-hitos">Reuniones, pruebas de la app, entrevistas, el viaje de tus socios, postulaciones… Esto es el «registrar el proceso».</p>
+  <textarea id="f-hitos" name="hitos" rows="3" aria-describedby="h-hitos"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-ideas_videos"><span class="num">54</span>Ideas de vídeos que ya tengas para Neuro Match</label>
+  <p class="hint" id="h-ideas_videos">Opcional.</p>
+  <textarea id="f-ideas_videos" name="ideas_videos" rows="3" aria-describedby="h-ideas_videos"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-quien_lleva"><span class="num">55</span>¿Quién lleva hoy el Instagram de Neuro Match, quién diseña las publicaciones y quién tiene acceso a la web?</label>
+  
+  <textarea id="f-quien_lleva" name="quien_lleva" rows="3"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-dominio"><span class="num">56</span>El nombre y la web: ¿«NeuroMatch» junto o «Neuro Match» separado? En unas publicaciones pone neuro-match.cl y en otras neuromatch.cl: ¿cuál es la buena?</label>
+  
+  <textarea id="f-dominio" name="dominio" rows="3"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-sensacion_marca"><span class="num">57</span>Tres palabras de cómo quieres que se sienta la marca</label>
+  <p class="hint" id="h-sensacion_marca">Ej.: cálida, luminosa, segura, divertida, científica…</p>
+  <textarea id="f-sensacion_marca" name="sensacion_marca" rows="3" aria-describedby="h-sensacion_marca"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-colores"><span class="num">58</span>Colores que te encantan y colores que no quieres ni ver</label>
+  
+  <textarea id="f-colores" name="colores" rows="3"></textarea>
+</div><fieldset class="q">
+  <legend class="qlabel"><span class="num">59</span>Sobre el logo actual:</legend>
+  
+  <div class="chips">
+    <label class="chip"><input type="radio" name="logo_cambio" value="Se puede cambiar entero"><span>Se puede cambiar entero</span></label>
+    <label class="chip"><input type="radio" name="logo_cambio" value="Mejorarlo manteniendo la idea"><span>Mejorarlo manteniendo la idea</span></label>
+    <label class="chip"><input type="radio" name="logo_cambio" value="Prefiero no tocarlo"><span>Prefiero no tocarlo</span></label>
+  </div>
+</fieldset><div class="q">
+  <label class="qlabel" for="f-logo_refs"><span class="num">60</span>Logos o marcas que te gusten como referencia</label>
+  <p class="hint" id="h-logo_refs">Pega enlaces o nombres. Las imágenes súbelas en el último bloque (Fotos).</p>
+  <textarea id="f-logo_refs" name="logo_refs" rows="3" aria-describedby="h-logo_refs"></textarea>
+</div>
+</section>
+<section class="step" data-step="8" hidden>
+  <header class="step-head">
+    <p class="kicker">Bloque 8 de 9</p>
+    <h2>Cómo encajan los dos y por dónde empezar</h2>
+    <p class="lead">Último bloque. Con esto decido el plan ideal y el plan mínimo para que no te agobies.</p>
+  </header>
+  
+  <fieldset class="q">
+  <legend class="qlabel"><span class="num">61</span>¿Cómo quieres que se relacionen tu marca personal y Neuro Match?</legend>
+  
+  <div class="chips">
+    <label class="chip"><input type="radio" name="relacion" value="Soy la cara de Neuro Match y también lo cuento desde mi cuenta"><span>Soy la cara de Neuro Match y también lo cuento desde mi cuenta</span></label>
+    <label class="chip"><input type="radio" name="relacion" value="Separadas, con colaboraciones puntuales"><span>Separadas, con colaboraciones puntuales</span></label>
+    <label class="chip"><input type="radio" name="relacion" value="Totalmente separadas"><span>Totalmente separadas</span></label>
+    <label class="chip"><input type="radio" name="relacion" value="No lo tengo claro"><span>No lo tengo claro</span></label>
+  </div>
+</fieldset><fieldset class="q">
+  <legend class="qlabel"><span class="num">62</span>Si en los próximos dos meses solo pudieras con uno, ¿cuál sería?</legend>
+  
+  <div class="chips">
+    <label class="chip"><input type="radio" name="prioridad" value="Mi marca personal"><span>Mi marca personal</span></label>
+    <label class="chip"><input type="radio" name="prioridad" value="Neuro Match"><span>Neuro Match</span></label>
+    <label class="chip"><input type="radio" name="prioridad" value="Los dos a la par, aunque vaya más lento"><span>Los dos a la par, aunque vaya más lento</span></label>
+  </div>
+</fieldset><fieldset class="q">
+  <legend class="qlabel"><span class="num">63</span>Ritmo realista para tu marca personal</legend>
+  
+  <div class="chips">
+    <label class="chip"><input type="radio" name="ritmo_personal" value="1 publicación a la semana"><span>1 publicación a la semana</span></label>
+    <label class="chip"><input type="radio" name="ritmo_personal" value="2 o 3 a la semana"><span>2 o 3 a la semana</span></label>
+    <label class="chip"><input type="radio" name="ritmo_personal" value="4 o más"><span>4 o más</span></label>
+    <label class="chip"><input type="radio" name="ritmo_personal" value="Todavía no lo sé"><span>Todavía no lo sé</span></label>
+  </div>
+</fieldset><fieldset class="q">
+  <legend class="qlabel"><span class="num">64</span>Ritmo realista para Neuro Match</legend>
+  
+  <div class="chips">
+    <label class="chip"><input type="radio" name="ritmo_nm" value="1 publicación a la semana"><span>1 publicación a la semana</span></label>
+    <label class="chip"><input type="radio" name="ritmo_nm" value="2 o 3 a la semana"><span>2 o 3 a la semana</span></label>
+    <label class="chip"><input type="radio" name="ritmo_nm" value="4 o más"><span>4 o más</span></label>
+    <label class="chip"><input type="radio" name="ritmo_nm" value="Todavía no lo sé"><span>Todavía no lo sé</span></label>
+  </div>
+</fieldset><div class="q">
+  <label class="qlabel" for="f-fechas"><span class="num">65</span>Fechas importantes de los próximos meses</label>
+  <p class="hint" id="h-fechas">De cualquiera de los dos proyectos o personales: vacaciones, entregas, viajes, lanzamientos…</p>
+  <textarea id="f-fechas" name="fechas" rows="3" aria-describedby="h-fechas"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-preocupacion"><span class="num">66</span>¿Qué es lo que más te preocupa ahora mismo de todo esto? ¿Qué tendrías que tener en la mano para quedarte tranquila?</label>
+  
+  <textarea id="f-preocupacion" name="preocupacion" rows="3"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-algo_mas"><span class="num">67</span>¿Algo más que quieras contarme?</label>
+  <p class="hint" id="h-algo_mas">Opcional.</p>
+  <textarea id="f-algo_mas" name="algo_mas" rows="3" aria-describedby="h-algo_mas"></textarea>
+</div>
+</section>
+<section class="step" data-step="9" hidden>
+  <header class="step-head">
+    <p class="kicker">Bloque 9 de 9</p>
+    <h2>Tus fotos y documentos</h2>
+    <p class="lead">En la llamada me dijiste que me ibas a pasar unas fotos por WhatsApp. Súbelas aquí y van dentro del informe que me mandas al final: tu Canvas, lo que tengas escrito a mano, el logo actual, logos que te gusten…</p>
+  </header>
+  <div class="q">
+    <label class="qlabel" for="foto-nota">¿Qué vas a subir? (opcional)</label>
+    <p class="hint">Ej.: «Canvas de Neuro Match», «logos que me gustan». Se guarda junto a las fotos que subas a continuación.</p>
+    <textarea id="foto-nota" rows="2" data-local="1"></textarea>
+  </div>
+  <div class="upload">
+    <label class="btn-upload" for="foto-input">Elegir fotos</label>
+    <input id="foto-input" type="file" accept="image/*" multiple hidden>
+    <p class="hint up-hint">Puedes subir varias de una vez y volver a este bloque cuando quieras.</p>
+    <ul id="foto-lista" class="foto-lista"></ul>
+  </div>
+</section>
+
+  <section class="step final" data-step="final" id="final" hidden>
+    <header class="step-head">
+      <p class="kicker">Último paso</p>
+      <h2>¡Ya está! Descarga tu informe</h2>
+      <p class="lead">Se crea un PDF con todas tus respuestas y tus fotos. Mándamelo por WhatsApp o por correo.</p>
+    </header>
+    <div class="stats">
+      <div><b id="st-done">0</b><small>respondidas</small></div>
+      <div><b id="st-left">0</b><small>en blanco</small></div>
+      <div><b id="st-fotos">0</b><small>fotos</small></div>
+    </div>
+    <p id="left-intro" class="empty-list">Si quieres, vuelve atrás y completa alguna de las que dejaste en blanco. Si no, descárgalo tal cual: con lo que haya trabajo.</p>
+    <div class="savebar">
+      <button type="button" class="btn-save" id="btn-pdf">Descargar informe (PDF)</button>
+      <button type="button" class="btn-share hidden" id="btn-share">Enviar directamente a Bruno</button>
+      <p class="save-status" id="final-status" aria-live="polite"></p>
+    </div>
+    <p>Tus respuestas siguen guardadas en este móvil. Si luego cambias algo, vuelve aquí y descarga el informe otra vez.</p>
+    <div id="send-err" class="msg err hidden">
+      No se ha podido crear el PDF. <button type="button" class="linkbtn" id="copy-all">Copia tus respuestas</button> y pégamelas por WhatsApp.
+    </div>
+  </section>
+</form>
+</main>
+
+<nav class="nav" id="nav"><div class="nav-in">
+  <button type="button" class="btn-ghost" id="prev">Atrás</button>
+  <button type="button" class="btn-main" id="next">Empezar</button>
+</div></nav>
+
+<script>
+(function(){
+  var KEY = "cuestionario-paula-v1";
+  var TOTAL = 9;
+  var LABELS = {"correcciones": "01. ¿Hay algo de este resumen que no sea así, que esté desactualizado o que quieras matizar?", "trabajo": "02. En tu Instagram pones «Coach Somática | Sistema Nervioso | Teoría Polivagal». ¿Qué formación tienes exactamente y a qué te dedicas hoy en tu trabajo?", "trabajo_publico": "03. ¿Puedes hablar de tu trabajo actual en redes?", "ya_hecho": "04. Lo que ya tienes hecho: ¿qué es «Sintonizando con sus Galaxias», qué hay en tu canal de YouTube, de dónde salen los vídeos con micrófono y qué son tus destacados (B connect, Insar 2022…)?", "historia": "05. ¿Qué parte de tu historia personal con la neurodivergencia quieres contar en público?", "hijo": "06. Tu hijo: ¿qué edad tiene y cuál es ese interés profundo o pasión que tiene?", "hijo_aparece": "07. ¿Cómo te sientes con que tu hijo aparezca en los vídeos?", "tiempo": "08. ¿Cuánto tiempo real a la semana puedes dedicar al contenido, sumando los dos proyectos?", "cuando_grabar": "09. ¿Qué días o momentos tienes para grabar?", "bloqueos": "10. ¿Qué es lo que más te frena al hacer un vídeo?", "material": "11. ¿Con qué cuentas para grabar?", "frase": "12. Tu bio dice «Acompaño a mamás de hijxs autistas a criar desde la seguridad y la conexión». ¿Lo sigues sintiendo así? ¿Qué cambiarías o añadirías?", "cliente_ideal": "13. Describe a la madre (o familia) a la que más quieres ayudar", "frases_literales": "14. ¿Qué frases te dicen esas madres, tal cual las dicen?", "mentoria": "15. Tu servicio de mentoría o coaching: ¿cómo funciona hoy o cómo te lo imaginas?", "clientas": "16. ¿Has acompañado ya a alguna madre con este enfoque?", "resultados": "17. Si ya lo has hecho: ¿qué cambió en esas madres? ¿Tienes algún mensaje o testimonio?", "diferencial": "18. ¿Qué haces tú que no hacen otras cuentas, como la de Sonia? Explícalo como se lo dirías a una madre.", "referentes": "19. Las cuentas que analizaste como referencia: pon el @ y qué te gusta de cada una", "no_quiero": "20. ¿Qué NO quieres ser o parecer en redes?", "objetivo_personal": "21. ¿Qué quieres conseguir con tu marca personal en los próximos 12 meses?", "objetivo_personal_detalle": "22. Si tuvieras que ponerle un número o una meta concreta, ¿cuál sería?", "redes_personal": "23. Además de Instagram, ¿qué otras redes usas (YouTube, TikTok, LinkedIn…)? ¿En cuál te gustaría centrarte?", "canvas_personal": "24. Lo principal de tu Business Model Canvas personal", "temas": "25. Además de lo que me contaste (las crisis, regular el sistema nervioso cuando la madre está desbordada, el vínculo), ¿de qué más podrías hablar?", "preguntas_frecuentes": "26. ¿Qué preguntas te hacen siempre las madres o las familias?", "mitos": "27. ¿Qué ideas o consejos que circulan sobre el autismo te parecen equivocados o te molestan?", "historias": "28. Momentos o historias (tuyas o de familias, sin nombres) que podrías contar", "formatos": "29. ¿Qué formatos te ves haciendo?", "tono": "30. ¿Cómo quieres sonar?", "humor": "31. ¿Y el humor?", "usuarios": "32. La web habla de miembros de 13 a 19 años y el Instagram de «niños y jóvenes». ¿Cuál es la franja de edad real? ¿Está abierta también a otras neurodivergencias además del autismo?", "ejemplo_match": "33. Cuéntame un ejemplo inventado de principio a fin", "colectivos": "34. Cuando dices que hace match con «un colectivo», ¿qué tipo de colectivo es?", "problema": "35. ¿Qué problema le resuelve a la persona neurodivergente? ¿Y a su familia?", "validacion": "36. La validación: ¿cuántas entrevistas habéis hecho, con quién y qué habéis aprendido?", "familias": "37. Las 60 familias interesadas: ¿cómo llegaron, qué se les dijo y se les ha vuelto a escribir desde entonces?", "plataforma": "38. ¿Qué funciona hoy en la web/app y qué falta para lanzar?", "lanzamiento": "39. ¿En qué mes del primer semestre de 2027 os gustaría lanzar? ¿Hay algo que condicione la fecha?", "competencia": "40. Iniciativas parecidas que conozcas (nombre o enlace) y en qué se diferencia Neuro Match", "modelo": "41. ¿Qué modelo de negocio tenéis hoy, aunque sea en borrador?", "gratis_vs_pago": "42. Para ti, ¿qué debería ser siempre gratis para las familias? ¿Y qué te parecería bien cobrar?", "fondos": "43. Fondos a los que estáis postulando: nombre, fecha límite y qué piden", "pitch_estado": "44. El vídeo pitch, ¿cómo va?", "universidad": "45. La universidad: ¿cuál es, en qué punto está ese acercamiento y qué apoyo os podría dar?", "colegios": "46. La web tiene un apartado para colegios y organizaciones. ¿Qué les ofrecéis? ¿Hay alguno interesado o en conversaciones?", "logos_web": "47. En la web aparecen EduSafe, InclusiveNet, NeuroPath y SocialGrow. ¿Son aliados reales o están de ejemplo?", "equipo": "48. El equipo: en la web salen Daniel Maturana (IA y producto) y Macarena Fritz (narrativa y alianzas). ¿Qué hace de verdad cada uno, incluida tú, y cuánto tiempo puede dedicarle?", "socios_chile": "49. ¿Cuándo vienen tus socios a Chile y cuánto tiempo se quedan?", "caras": "50. ¿Quién puede salir en los vídeos de Neuro Match?", "objetivo_redes_nm": "51. ¿Para qué queréis las redes de Neuro Match hasta el lanzamiento?", "publico_nm": "52. ¿A quién le hablan las redes de Neuro Match, por orden de importancia?", "hitos": "53. ¿Qué va a pasar en los próximos 3 a 6 meses que podamos contar?", "ideas_videos": "54. Ideas de vídeos que ya tengas para Neuro Match", "quien_lleva": "55. ¿Quién lleva hoy el Instagram de Neuro Match, quién diseña las publicaciones y quién tiene acceso a la web?", "dominio": "56. El nombre y la web: ¿«NeuroMatch» junto o «Neuro Match» separado? En unas publicaciones pone neuro-match.cl y en otras neuromatch.cl: ¿cuál es la buena?", "sensacion_marca": "57. Tres palabras de cómo quieres que se sienta la marca", "colores": "58. Colores que te encantan y colores que no quieres ni ver", "logo_cambio": "59. Sobre el logo actual:", "logo_refs": "60. Logos o marcas que te gusten como referencia", "relacion": "61. ¿Cómo quieres que se relacionen tu marca personal y Neuro Match?", "prioridad": "62. Si en los próximos dos meses solo pudieras con uno, ¿cuál sería?", "ritmo_personal": "63. Ritmo realista para tu marca personal", "ritmo_nm": "64. Ritmo realista para Neuro Match", "fechas": "65. Fechas importantes de los próximos meses", "preocupacion": "66. ¿Qué es lo que más te preocupa ahora mismo de todo esto? ¿Qué tendrías que tener en la mano para quedarte tranquila?", "algo_mas": "67. ¿Algo más que quieras contarme?"};
+  var META = [{"title": "Lo que he visto hasta ahora", "keys": ["correcciones"]}, {"title": "Tú, la base de todo", "keys": ["trabajo", "trabajo_publico", "ya_hecho", "historia", "hijo", "hijo_aparece", "tiempo", "cuando_grabar", "bloqueos", "material"]}, {"title": "Tu marca personal: a quién ayudas y cómo", "keys": ["frase", "cliente_ideal", "frases_literales", "mentoria", "clientas", "resultados", "diferencial", "referentes", "no_quiero", "objetivo_personal", "objetivo_personal_detalle", "redes_personal", "canvas_personal"]}, {"title": "Temas y contenido de tu marca", "keys": ["temas", "preguntas_frecuentes", "mitos", "historias", "formatos", "tono", "humor"]}, {"title": "Neuro Match: el proyecto", "keys": ["usuarios", "ejemplo_match", "colectivos", "problema", "validacion", "familias", "plataforma", "lanzamiento", "competencia"]}, {"title": "Neuro Match: negocio, fondos y equipo", "keys": ["modelo", "gratis_vs_pago", "fondos", "pitch_estado", "universidad", "colegios", "logos_web", "equipo", "socios_chile", "caras"]}, {"title": "Neuro Match: redes e imagen", "keys": ["objetivo_redes_nm", "publico_nm", "hitos", "ideas_videos", "quien_lleva", "dominio", "sensacion_marca", "colores", "logo_cambio", "logo_refs"]}, {"title": "Cómo encajan los dos y por dónde empezar", "keys": ["relacion", "prioridad", "ritmo_personal", "ritmo_nm", "fechas", "preocupacion", "algo_mas"]}];
+  var BACKUP = "https://cuestionario-paula-neuromatch.netlify.app/";
+  var form = document.getElementById("form");
+  var $ = function(id){ return document.getElementById(id); };
+  var steps = Array.prototype.slice.call(document.querySelectorAll(".step"));
+  var stepEls = {};
+  steps.forEach(function(s){ stepEls[s.getAttribute("data-step")] = s; });
+  stepEls[String(TOTAL + 1)] = $("final");
+  var prev = $("prev"), next = $("next"), fill = $("fill"), saved = $("saved");
+  var current = 0, fotos = [];
+
+  function store(){ try { return window.localStorage; } catch(e){ return null; } }
+  function lsGet(k){ var s = store(); if (!s) return null; try { return s.getItem(k); } catch(e){ return null; } }
+  function lsSet(k, v){ var s = store(); if (!s) return; try { s.setItem(k, v); } catch(e){} }
+
+  // ---------- Respuestas ----------
+  function collect(){
+    var data = {};
+    Array.prototype.forEach.call(form.elements, function(el){
+      if (!el.name || el.type === "hidden" || el.name === "bot-field" || el.type === "file") return;
+      if (el.type === "checkbox"){ data[el.name] = data[el.name] || []; if (el.checked) data[el.name].push(el.value); }
+      else if (el.type === "radio"){ if (el.checked) data[el.name] = el.value; else if (!(el.name in data)) data[el.name] = ""; }
+      else data[el.name] = el.value;
+    });
+    return data;
+  }
+  function clean(d){ var o = {}; Object.keys(d).forEach(function(k){ o[k.replace(/\[\]$/, "")] = d[k]; }); return o; }
+  var t;
+  function saveLocal(){
+    lsSet(KEY, JSON.stringify({step: current, data: collect()}));
+    saved.textContent = "Guardado"; clearTimeout(t); t = setTimeout(function(){ saved.textContent = ""; }, 1600);
+  }
+  function restore(){
+    var raw = lsGet(KEY); if (!raw) return;
+    var st; try { st = JSON.parse(raw); } catch(e){ return; }
+    var d = st.data || {};
+    Array.prototype.forEach.call(form.elements, function(el){
+      if (!el.name || !(el.name in d) || el.type === "hidden") return;
+      var v = d[el.name];
+      if (el.type === "checkbox") el.checked = Array.isArray(v) && v.indexOf(el.value) > -1;
+      else if (el.type === "radio") el.checked = (v === el.value);
+      else el.value = v || "";
+    });
+    if (typeof st.step === "number" && st.step > 0 && st.step <= TOTAL + 1) current = st.step;
+  }
+  function grow(el){ el.style.height = "auto"; el.style.height = (el.scrollHeight + 2) + "px"; }
+  function filled(v){ return Array.isArray(v) ? v.length > 0 : !!(v && String(v).trim()); }
+  function answered(){
+    var d = clean(collect()), done = 0, left = 0;
+    Object.keys(LABELS).forEach(function(k){ if (filled(d[k])) done++; else left++; });
+    return {done: done, left: left};
+  }
+
+  function show(n){
+    current = n;
+    steps.forEach(function(s){ s.hidden = true; });
+    var el = stepEls[String(n)];
+    if (el) el.hidden = false;
+    fill.style.width = Math.round((n / (TOTAL + 1)) * 100) + "%";
+    prev.style.visibility = n === 0 ? "hidden" : "visible";
+    next.style.display = n === TOTAL + 1 ? "none" : "";
+    next.textContent = n === 0 ? "Empezar" : (n === TOTAL ? "Terminar" : "Siguiente");
+    if (n === TOTAL + 1){
+      var a = answered();
+      $("st-done").textContent = a.done; $("st-left").textContent = a.left; $("st-fotos").textContent = fotos.length;
+      $("left-intro").style.display = a.left ? "" : "none";
+    }
+    if (el) Array.prototype.forEach.call(el.querySelectorAll("textarea"), grow);
+    window.scrollTo(0, 0);
+    saveLocal();
+  }
+
+  // ---------- Fotos (IndexedDB, se quedan en el móvil) ----------
+  var dbp = null;
+  function db(){
+    if (dbp) return dbp;
+    dbp = new Promise(function(res, rej){
+      try {
+        var r = indexedDB.open("cuestionario-paula", 1);
+        r.onupgradeneeded = function(){ r.result.createObjectStore("fotos", {keyPath: "id"}); };
+        r.onsuccess = function(){ res(r.result); };
+        r.onerror = function(){ rej(r.error); };
+      } catch(e){ rej(e); }
+    });
+    return dbp;
+  }
+  function idb(mode, fn){
+    return db().then(function(d){ return new Promise(function(res, rej){
+      var tx = d.transaction("fotos", mode), st = tx.objectStore("fotos"), out = fn(st);
+      tx.oncomplete = function(){ res(out && out.result !== undefined ? out.result : out); };
+      tx.onerror = function(){ rej(tx.error); };
+    }); });
+  }
+  function loadFotos(){
+    return idb("readonly", function(st){ return st.getAll(); })
+      .then(function(l){ fotos = (l || []).sort(function(a, b){ return a.id < b.id ? -1 : 1; }); renderFotos(); })
+      .catch(function(){ renderFotos(); });
+  }
+  function renderFotos(){
+    var ul = $("foto-lista"); if (!ul) return;
+    ul.textContent = "";
+    fotos.forEach(function(f){
+      var li = document.createElement("li");
+      var a = document.createElement("span"); a.textContent = (f.nota ? f.nota + " · " : "") + f.nombre;
+      var b = document.createElement("button"); b.type = "button"; b.className = "linkbtn"; b.textContent = "Quitar";
+      b.addEventListener("click", function(){
+        fotos = fotos.filter(function(x){ return x.id !== f.id; }); renderFotos();
+        idb("readwrite", function(st){ st.delete(f.id); }).catch(function(){});
+      });
+      li.appendChild(a); li.appendChild(b); ul.appendChild(li);
+    });
+  }
+  function toJpeg(file){
+    return new Promise(function(res, rej){
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function(){
+        var max = 1600, w = img.naturalWidth, h = img.naturalHeight, s = Math.min(1, max / Math.max(w, h));
+        var c = document.createElement("canvas"); c.width = Math.round(w * s); c.height = Math.round(h * s);
+        var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        res({data: c.toDataURL("image/jpeg", 0.8), w: c.width, h: c.height});
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); rej(new Error("img")); };
+      img.src = url;
+    });
+  }
+  var fin = $("foto-input");
+  if (fin) fin.addEventListener("change", function(){
+    var files = Array.prototype.slice.call(fin.files || []), nota = ($("foto-nota") || {}).value || "";
+    var hint = document.querySelector(".up-hint");
+    files.reduce(function(p, file){
+      return p.then(function(){
+        if (hint) hint.textContent = "Añadiendo " + file.name + "…";
+        return toJpeg(file).then(function(j){
+          var f = {id: Date.now() + "-" + Math.random().toString(36).slice(2, 6), nombre: file.name, nota: nota.trim(), data: j.data, w: j.w, h: j.h};
+          fotos.push(f); renderFotos();
+          return idb("readwrite", function(st){ st.put(f); }).catch(function(){});
+        }).catch(function(){ alertMsg("No he podido leer " + file.name + ". Prueba con otra foto o mándamela por WhatsApp."); });
+      });
+    }, Promise.resolve()).then(function(){
+      fin.value = "";
+      if (hint) hint.textContent = fotos.length + (fotos.length === 1 ? " foto añadida" : " fotos añadidas") + ". Irán dentro del informe.";
+    });
+  });
+  function alertMsg(m){ var h = document.querySelector(".up-hint"); if (h) h.textContent = m; }
+
+  // ---------- Informe ----------
+  function txt(s){
+    return String(s).replace(/[“”„]/g, '"').replace(/[‘’]/g, "'").replace(/[–—]/g, "-")
+      .replace(/…/g, "...").replace(/[•·]/g, "-").replace(/ /g, " ").replace(/[^\x09\x0A\x0D\x20-\x7E\xA0-\xFF]/g, "");
+  }
+  function fecha(){ return new Date().toLocaleString("es-ES", {day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit"}); }
+  function buildPDF(){
+    var J = window.jspdf && window.jspdf.jsPDF; if (!J) throw new Error("sin jsPDF");
+    var doc = new J({unit: "mm", format: "a4"});
+    var M = 18, W = 210 - 2 * M, H = 297, y = M;
+    var INK = [29, 34, 48], SOFT = [94, 100, 114], ACC = [46, 94, 90];
+    function need(h){ if (y + h > H - M - 6){ doc.addPage(); y = M; } }
+    function para(text, size, style, color, after){
+      doc.setFont("helvetica", style); doc.setFontSize(size); doc.setTextColor(color[0], color[1], color[2]);
+      var lh = size * 0.3528 * 1.4;
+      txt(text).split("\n").forEach(function(line){
+        var lines = doc.splitTextToSize(line || " ", W);
+        lines.forEach(function(l){ need(lh); doc.text(l, M, y + lh * 0.75); y += lh; });
+      });
+      y += after || 0;
+    }
+    var d = clean(collect()), a = answered();
+    para("Cuestionario de Paula para Bruno", 20, "bold", INK, 1);
+    para("Neuro Match y marca personal  -  " + fecha(), 10, "normal", SOFT, 1);
+    para(a.done + " de " + (a.done + a.left) + " preguntas respondidas  -  " + fotos.length + " fotos", 10, "normal", SOFT, 6);
+    var vacias = [];
+    META.forEach(function(b){
+      var items = b.keys.filter(function(k){ if (!filled(d[k])) { vacias.push(LABELS[k].split(".")[0]); return false; } return true; });
+      if (!items.length) return;
+      need(16); doc.setDrawColor(ACC[0], ACC[1], ACC[2]); doc.setLineWidth(0.5); doc.line(M, y, M + W, y); y += 3;
+      para(b.title, 14, "bold", ACC, 3);
+      items.forEach(function(k){
+        var v = d[k]; v = Array.isArray(v) ? v.join(", ") : String(v).trim();
+        need(14);
+        para(LABELS[k], 10.5, "bold", INK, 1);
+        para(v, 10.5, "normal", INK, 4.5);
+      });
+      y += 2;
+    });
+    if (vacias.length) para("Sin responder: preguntas " + vacias.join(", "), 9.5, "italic", SOFT, 0);
+    fotos.forEach(function(f, i){
+      doc.addPage(); y = M;
+      para("Foto " + (i + 1) + (f.nota ? ": " + f.nota : "") + "  (" + f.nombre + ")", 11, "bold", INK, 4);
+      var maxW = W, maxH = H - M - y - 8, r = Math.min(maxW / f.w, maxH / f.h);
+      try { doc.addImage(f.data, "JPEG", M, y, f.w * r, f.h * r); } catch(e){ para("(No se pudo añadir esta foto)", 10, "italic", SOFT, 0); }
+    });
+    var n = doc.getNumberOfPages();
+    for (var p = 1; p <= n; p++){
+      doc.setPage(p); doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor(SOFT[0], SOFT[1], SOFT[2]);
+      doc.text("Cuestionario de Paula  -  pagina " + p + " de " + n, M, H - 9);
+    }
+    return doc;
+  }
+  function filename(){ var f = new Date(); return "Informe-Paula-" + f.getFullYear() + "-" + ("0" + (f.getMonth() + 1)).slice(-2) + "-" + ("0" + f.getDate()).slice(-2) + ".pdf"; }
+
+  function asText(d){
+    var out = ["CUESTIONARIO DE PAULA", ""];
+    META.forEach(function(b){
+      out.push("== " + b.title.toUpperCase() + " =="); out.push("");
+      b.keys.forEach(function(k){ var v = d[k]; v = Array.isArray(v) ? v.join(", ") : (v || ""); out.push(LABELS[k]); out.push(String(v).trim() || "-"); out.push(""); });
+    });
+    return out.join("\n");
+  }
+  // Copia de seguridad silenciosa (no bloquea nada si falla)
+  function backup(){
+    try {
+      var d = clean(collect()), body = new URLSearchParams();
+      body.append("form-name", "cuestionario-paula"); body.append("bot-field", "");
+      body.append("subject", "Cuestionario de Paula (copia)"); body.append("enviado_en", new Date().toISOString());
+      Object.keys(LABELS).forEach(function(k){ var v = d[k]; body.append(k, Array.isArray(v) ? v.join(", ") : (v || "")); });
+      fetch(BACKUP, {method: "POST", mode: "no-cors", headers: {"Content-Type": "application/x-www-form-urlencoded"}, body: body.toString()}).catch(function(){});
+    } catch(e){}
+  }
+
+  var st = $("final-status");
+  $("btn-pdf").addEventListener("click", function(){
+    $("send-err").classList.add("hidden");
+    var btn = this; btn.disabled = true; btn.textContent = "Creando el PDF…"; saveLocal();
+    setTimeout(function(){
+      try {
+        buildPDF().save(filename());
+        st.className = "save-status ok"; st.textContent = "Informe descargado ✓. Ahora mándamelo por WhatsApp o por correo.";
+        backup();
+      } catch(e){
+        $("send-err").classList.remove("hidden"); st.textContent = "";
+      }
+      btn.disabled = false; btn.textContent = "Descargar informe (PDF)";
+    }, 50);
+  });
+  var share = $("btn-share");
+  try {
+    var probe = new File(["x"], "x.pdf", {type: "application/pdf"});
+    if (navigator.canShare && navigator.canShare({files: [probe]})) share.classList.remove("hidden");
+  } catch(e){}
+  share.addEventListener("click", function(){
+    saveLocal();
+    try {
+      var blob = buildPDF().output("blob"), file = new File([blob], filename(), {type: "application/pdf"});
+      navigator.share({files: [file], title: "Cuestionario de Paula", text: "Bruno, aquí tienes mi cuestionario."})
+        .then(function(){ st.className = "save-status ok"; st.textContent = "Enviado ✓"; backup(); })
+        .catch(function(){});
+    } catch(e){ $("send-err").classList.remove("hidden"); }
+  });
+  $("copy-all").addEventListener("click", function(){
+    var b = this, txtAll = asText(clean(collect()));
+    function ok(){ b.textContent = "Copiadas ✓"; }
+    function fb(){ var ta = document.createElement("textarea"); ta.value = txtAll; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); ok(); } catch(e){} document.body.removeChild(ta); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txtAll).then(ok, fb); else fb();
+  });
+
+  next.addEventListener("click", function(){ if (current < TOTAL + 1) show(current + 1); });
+  prev.addEventListener("click", function(){ if (current > 0) show(current - 1); });
+  form.addEventListener("input", function(e){ if (e.target.tagName === "TEXTAREA") grow(e.target); if (e.target.name) saveLocal(); });
+  form.addEventListener("change", function(e){ if (e.target.type !== "file") saveLocal(); });
+  form.addEventListener("submit", function(e){ e.preventDefault(); });
+
+  restore();
+  loadFotos();
+  show(current);
+})();
+
+</script>
+</body>
+</html>
