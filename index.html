@@ -103,6 +103,43 @@
   .resumen ul,.resumen ol{margin:0;padding-left:20px}
   .resumen li{margin:8px 0;line-height:1.5}
   .resumen .nota{margin:18px 0 6px}
+  .est{margin:26px 0 10px;padding:24px 20px;border-radius:18px;color:#fff;background:radial-gradient(120% 90% at 100% 0%,#2E5E5A 0%,#1D2230 55%)}
+  .est-k{margin:0 0 8px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#E9C9A6;font-weight:600}
+  .est-t{font:600 23px/1.22 Fraunces,Georgia,serif;margin:0 0 18px;color:#fff}
+  .est-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}
+  .est-nums b{display:block;font:600 34px/1 Fraunces,Georgia,serif;color:#fff}
+  .est-nums span{display:block;margin-top:5px;font-size:12.5px;line-height:1.35;color:#C9CCD3}
+  .aud{display:grid;gap:12px;margin-top:10px}
+  .aud-c{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:start;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+  .ring{position:relative;width:76px;height:76px}
+  .ring svg{width:76px;height:76px;transform:rotate(-90deg)}
+  .r-bg{fill:none;stroke:#EAE3D7;stroke-width:8}
+  .r-fg{fill:none;stroke-width:8;stroke-linecap:round;stroke-dasharray:213.6;stroke-dashoffset:213.6;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1)}
+  .ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 24px/1 Fraunces,Georgia,serif}
+  .aud-n{margin:0 0 6px;font-weight:600;font-size:15.5px}
+  .aud-b p{margin:4px 0;font-size:14.5px;line-height:1.45}
+  .plus::before{content:"+ ";color:#3E8E6C;font-weight:700}.minus::before{content:"– ";color:#C0583F;font-weight:700}
+  .map{position:relative;height:340px;margin:12px 0 6px;border-radius:16px;background:linear-gradient(135deg,#FFFCF7,#F1ECE3);border:1px solid var(--line);overflow:hidden}
+  .ax{position:absolute;font-size:11.5px;color:var(--soft);font-weight:600;letter-spacing:.02em}
+  .ax-t{top:9px;left:12px}.ax-b{bottom:9px;left:12px;white-space:nowrap}
+  .ax-l{left:12px;top:calc(50% + 6px);white-space:nowrap}
+  .ax-r{right:12px;top:calc(50% + 6px);white-space:nowrap}
+  .mid-x{position:absolute;left:8%;right:8%;top:50%;border-top:1px dashed #D6CCBC}.mid-y{position:absolute;top:8%;bottom:8%;left:50%;border-left:1px dashed #D6CCBC}
+  .dot{position:absolute;transform:translate(-50%,-50%) scale(.6);opacity:0;display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;white-space:nowrap;transition:opacity .5s,transform .5s}
+  .dot em{width:12px;height:12px;border-radius:50%;background:#9AA0AB;box-shadow:0 0 0 4px rgba(154,160,171,.18)}
+  .dot.you{font-size:14px;color:var(--accent)}
+  .dot.you em{width:18px;height:18px;background:var(--accent);box-shadow:0 0 0 6px rgba(46,94,90,.18);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,94,90,.35)}70%{box-shadow:0 0 0 16px rgba(46,94,90,0)}100%{box-shadow:0 0 0 0 rgba(46,94,90,0)}}
+  .zone{position:absolute;left:52%;top:12%;width:44%;height:35%;border-radius:14px;border:1.5px dashed var(--accent);background:rgba(46,94,90,.06);display:flex;align-items:flex-end;justify-content:center;padding:8px;font-size:11.5px;font-weight:700;color:var(--accent);text-align:center;opacity:0;transition:opacity .8s}
+  .map.on .dot{opacity:1;transform:translate(-50%,-50%) scale(1)}.map.on .zone{opacity:1}
+  .gaps{display:grid;gap:10px;margin-top:10px}
+  .gap{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line);opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+  .gap.on{opacity:1;transform:none}
+  .g-ico{width:44px;height:44px;border-radius:12px;background:var(--ink);color:#E9C9A6;display:flex;align-items:center;justify-content:center;font:600 15px/1 Fraunces,Georgia,serif}
+  .gap b{display:block;font-size:15.5px;line-height:1.35}.gap p{margin:4px 0 0;font-size:14.5px;color:var(--soft);line-height:1.45}
+  @media (max-width:420px){.est-nums{grid-template-columns:repeat(2,minmax(0,1fr))}.map{height:380px}.dot{font-size:11.5px}}
+  @media (prefers-reduced-motion:reduce){.r-fg,.dot,.zone,.gap{transition:none}.dot.you em{animation:none}}
+
   .area{display:inline-block;margin-left:10px;padding:4px 10px;border-radius:999px;font-size:11.5px;letter-spacing:.04em;vertical-align:1px}
   .a-mp{background:#E3EDE8;color:#2E5E5A}.a-nm{background:#E4E7F6;color:#33408F}.a-dos{background:#F5E8D6;color:#8A5A1F}.a-res{background:#ECE7DF;color:#5E6472}
 
@@ -222,6 +259,75 @@
     <div class="aviso">
     <b>Esto todavía no es tu estructura.</b> Es un resumen de lo que he recogido de nuestra llamada, de tus redes y de tu cuaderno de la primera clase, para que me corrijas lo que no esté bien o falte. La estructura de verdad te la monto con tus respuestas a este cuestionario.
   </div>
+
+  <div class="est">
+    <p class="est-k">Estudio previo · Hecho para ti</p>
+    <h3 class="est-t">Antes de preguntarte nada, he estudiado a fondo tu marca, Neuro Match y tu competencia.</h3>
+    <div class="est-nums">
+      <div><b class="cnt" data-to="29">0</b><span>minutos de llamada transcritos y analizados</span></div>
+      <div><b class="cnt" data-to="8">0</b><span>páginas de tu cuaderno revisadas</span></div>
+      <div><b class="cnt" data-to="2">0</b><span>cuentas de Instagram auditadas</span></div>
+      <div><b class="cnt" data-to="1">0</b><span>web analizada de arriba abajo</span></div>
+      <div><b class="cnt" data-to="5">0</b><span>cuentas de competencia comparadas</span></div>
+      <div><b class="cnt" data-to="6">0</b><span>brechas clave detectadas</span></div>
+    </div>
+  </div>
+
+  <h3>Auditoría de tu presencia digital</h3>
+  <p class="hint nota" style="margin-left:0">Mi valoración de hoy, del 1 al 10. No es una nota: es el punto de partida.</p>
+  <div class="aud">
+    <div class="aud-c">
+      <div class="ring" data-val="7"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" class="r-bg"/><circle cx="40" cy="40" r="34" class="r-fg"/></svg><b>7</b></div>
+      <div class="aud-b">
+        <p class="aud-n">Web · neuro-match.cl</p>
+        <p class="plus">Explica muy bien cómo funciona y pone la seguridad en el centro. Tu historia como madre está ahí.</p>
+        <p class="minus">Logos de aliados que parecen de ejemplo, sin vídeo, sin testimonios ni lista de espera visible, y edades distintas a las de Instagram.</p>
+      </div>
+    </div>
+    <div class="aud-c">
+      <div class="ring" data-val="5"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" class="r-bg"/><circle cx="40" cy="40" r="34" class="r-fg"/></svg><b>5</b></div>
+      <div class="aud-b">
+        <p class="aud-n">Instagram · @paula_maturanam</p>
+        <p class="plus">Bio clara, unos 600 seguidores, ya tienes vídeos tipo pódcast y temas propios.</p>
+        <p class="minus">Falta constancia, falta aplicar tu nueva marca (colores y tipografías) y el enlace de la bio lleva a un vídeo, no a lo que ofreces.</p>
+      </div>
+    </div>
+    <div class="aud-c">
+      <div class="ring" data-val="3"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" class="r-bg"/><circle cx="40" cy="40" r="34" class="r-fg"/></svg><b>3</b></div>
+      <div class="aud-b">
+        <p class="aud-n">Instagram · @neuro_match</p>
+        <p class="plus">Buenos temas (intereses profundos, monotropismo) y una bio que se entiende.</p>
+        <p class="minus">Cada publicación con un estilo distinto, dos logos, dos dominios, cuenta parada y casi sin vídeos propios.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Tu competencia, en un mapa</h3>
+  <p class="hint nota" style="margin-left:0">Con las cuentas que analizaste en tu cuaderno. Mira dónde está todo el mundo… y dónde no hay nadie.</p>
+  <div class="map">
+    <span class="ax ax-t">↑ Desde el cuerpo (sistema nervioso)</span>
+    <span class="ax ax-b">↓ Desde la cabeza (información y conducta)</span>
+    <span class="ax ax-l">← Foco en el niño</span>
+    <span class="ax ax-r">Foco en quien acompaña →</span>
+    <i class="mid-x"></i><i class="mid-y"></i>
+    <div class="dot" style="left:25%;top:75%" data-d="1"><em></em>Tono y Tino</div>
+    <div class="dot" style="left:30%;top:63%" data-d="2"><em></em>Anabel Cornago</div>
+    <div class="dot" style="left:31%;top:87%" data-d="3"><em></em>Autismo en Positivo</div>
+    <div class="dot" style="left:70%;top:72%" data-d="4"><em></em>Catalina León</div>
+    <div class="zone" data-d="6">Tu hueco: aquí no hay nadie</div>
+    <div class="dot you" style="left:76%;top:20%" data-d="5"><em></em>Paula</div>
+  </div>
+
+  <h3>Brechas que he detectado (y lo que significan para ti)</h3>
+  <div class="gaps">
+    <div class="gap"><span class="g-ico">01</span><div><b>Todas dicen «mantén la calma». Nadie enseña cómo.</b><p>Es justo lo que tú sabes hacer: es tu mensaje estrella.</p></div></div>
+    <div class="gap"><span class="g-ico">02</span><div><b>Nadie mira el cuerpo de la madre.</b><p>Tu competencia habla del cerebro o de la conducta del niño. El sistema nervioso de quien acompaña es terreno libre.</p></div></div>
+    <div class="gap"><span class="g-ico">03</span><div><b>Lenguaje demasiado técnico.</b><p>Tu enfoque es potente, pero contado con palabras como «soma» o «jerarquía del sistema nervioso» no llega a una madre agotada.</p></div></div>
+    <div class="gap"><span class="g-ico">04</span><div><b>Neuro Match no tiene una cara única.</b><p>Nombre, edades, dominio, logo y estilo cambian según dónde mires.</p></div></div>
+    <div class="gap"><span class="g-ico">05</span><div><b>60 familias esperando y nadie les habla.</b><p>Es la comunidad que ya tienes antes de lanzar.</p></div></div>
+    <div class="gap"><span class="g-ico">06</span><div><b>Tu historia todavía no está contada.</b><p>Cómo nació Neuro Match y tu camino como madre son tu contenido más potente, y aún no está en vídeo.</p></div></div>
+  </div>
+
 
   <div class="resumen">
     <h3>Tú</h3>
@@ -950,6 +1056,36 @@
     return {done: done, left: left};
   }
 
+
+  // Animaciones del estudio
+  function animar(root){
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    Array.prototype.forEach.call(root.querySelectorAll(".cnt"), function(el){
+      var to = +el.getAttribute("data-to"), t0 = null;
+      if (reduce){ el.textContent = to; return; }
+      function step(t){ if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    });
+    function cuando(sel, fn){
+      Array.prototype.forEach.call(root.querySelectorAll(sel), function(el){
+        if (!("IntersectionObserver" in window)) return fn(el);
+        var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ fn(el); io.disconnect(); } }); }, {threshold: .3});
+        io.observe(el);
+      });
+    }
+    cuando(".ring", function(r){
+      var v = +r.getAttribute("data-val"), fg = r.querySelector(".r-fg");
+      fg.style.stroke = v >= 7 ? "#3E8E6C" : (v >= 5 ? "#D9A25F" : "#C0583F");
+      setTimeout(function(){ fg.style.strokeDashoffset = 213.6 * (1 - v / 10); }, 80);
+    });
+    cuando(".map", function(m){
+      Array.prototype.forEach.call(m.querySelectorAll("[data-d]"), function(d){ d.style.transitionDelay = (+d.getAttribute("data-d") * 0.25) + "s"; });
+      setTimeout(function(){ m.classList.add("on"); }, 60);
+    });
+    var gi = 0;
+    cuando(".gap", function(g){ setTimeout(function(){ g.classList.add("on"); }, (gi++ % 6) * 120); });
+  }
+  var animado = false;
   function show(n){
     current = n;
     steps.forEach(function(s){ s.hidden = true; });
@@ -965,6 +1101,7 @@
       $("left-intro").style.display = a.left ? "" : "none";
     }
     if (el) Array.prototype.forEach.call(el.querySelectorAll("textarea"), grow);
+    if (n === 1 && !animado && el){ animado = true; setTimeout(function(){ animar(el); }, 150); }
     window.scrollTo(0, 0);
     saveLocal();
   }
