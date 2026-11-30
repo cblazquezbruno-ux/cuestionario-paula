@@ -103,6 +103,30 @@
   .resumen ul,.resumen ol{margin:0;padding-left:20px}
   .resumen li{margin:8px 0;line-height:1.5}
   .resumen .nota{margin:18px 0 6px}
+  .diag{margin:30px 0 8px;padding:22px 20px;border-radius:16px;background:var(--ink);color:var(--paper)}
+  .diag-k{margin:0 0 6px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mark);font-weight:600}
+  .resumen .diag-t{font:600 22px/1.22 Fraunces,Georgia,serif;margin:0 0 8px;color:#fff}
+  .diag-s{margin:0 0 14px;color:#C9CCD3;font-size:15px}
+  .score{display:grid;gap:10px}
+  .sc-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14.5px}
+  .sc-bar{height:8px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden}
+  .sc-bar i{display:block;height:100%;border-radius:8px}
+  .sc-bar i.ok{background:#7FC6A4}.sc-bar i.mid{background:#E9C9A6}.sc-bar i.bad{background:#E58B73}
+  .sc-tag{font-size:12px;font-weight:600;white-space:nowrap}
+  .sc-tag.ok{color:#7FC6A4}.sc-tag.mid{color:#E9C9A6}.sc-tag.bad{color:#E58B73}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;border-top:3px solid #3E8E6C}
+  .tile b{display:block;font-size:15.5px;margin-bottom:4px}.tile span{font-size:14.5px;color:var(--soft);line-height:1.45}
+  .resumen ol.prio{list-style:none;padding:0;margin:8px 0 0}
+  .prio li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+  .pill{align-self:start;text-align:center;font-size:12px;font-weight:700;padding:6px 0;border-radius:999px;letter-spacing:.02em}
+  .pill.bad{background:#F6E2DC;color:#A23B2A}.pill.mid{background:#F5E8D6;color:#8A5A1F}.pill.low{background:#E6EFEC;color:var(--accent)}
+  .road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px;position:relative}
+  .rstep{text-align:center;font-size:13.5px;line-height:1.35}
+  .rstep i{display:flex;align-items:center;justify-content:center;width:38px;height:38px;margin:0 auto 8px;border-radius:50%;background:var(--accent);color:#fff;font-style:normal;font-weight:700;font-size:16px}
+  .rstep b{display:block;font-size:14.5px}.rstep span{color:var(--soft)}
+  @media (max-width:420px){.sc-row{grid-template-columns:minmax(0,1fr) 70px;}.sc-tag{grid-column:1/-1;margin-top:-6px}.road{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}}
+
   .resumen h4{font:600 16.5px/1.3 Figtree,sans-serif;margin:20px 0 6px;color:var(--accent)}
   .done h1{margin-top:10px}
 
@@ -241,36 +265,40 @@
       <li>La web usa una línea verde y limpia que no se parece a lo que hay publicado en Instagram, y escribe «NeuroMatch» junto, mientras que en otros sitios aparece «Neuro Match».</li>
     </ul>
 
-    <h3>Mi primer diagnóstico</h3>
-    <p class="hint nota" style="margin-left:0">Mirándolo como estratega de negocio y marketing, esto es lo que veo con lo que sé hasta hoy.</p>
+    <div class="diag">
+      <p class="diag-k">Mi primer diagnóstico</p>
+      <h3 class="diag-t">Tienes lo más difícil: una historia real y una idea potente. Falta ordenarlo y contarlo con constancia.</h3>
+      <p class="diag-s">Así lo veo hoy, como estratega de negocio y marketing:</p>
+      <div class="score"><div class="sc-row"><span class="sc-name">Historia y credibilidad</span><span class="sc-bar"><i class="ok" style="width:100%"></i></span><span class="sc-tag ok">Fuerte</span></div><div class="sc-row"><span class="sc-name">Concepto de Neuro Match</span><span class="sc-bar"><i class="ok" style="width:80%"></i></span><span class="sc-tag ok">Fuerte</span></div><div class="sc-row"><span class="sc-name">Alianzas y apoyos</span><span class="sc-bar"><i class="mid" style="width:60%"></i></span><span class="sc-tag mid">En marcha</span></div><div class="sc-row"><span class="sc-name">Comunidad (60 familias)</span><span class="sc-bar"><i class="mid" style="width:40%"></i></span><span class="sc-tag mid">Dormida</span></div><div class="sc-row"><span class="sc-name">Modelo de negocio</span><span class="sc-bar"><i class="mid" style="width:40%"></i></span><span class="sc-tag mid">Por definir</span></div><div class="sc-row"><span class="sc-name">Constancia en vídeo</span><span class="sc-bar"><i class="bad" style="width:20%"></i></span><span class="sc-tag bad">Prioridad</span></div><div class="sc-row"><span class="sc-name">Imagen y coherencia de marca</span><span class="sc-bar"><i class="bad" style="width:20%"></i></span><span class="sc-tag bad">Prioridad</span></div></div>
+    </div>
 
     <h4>Lo que ya juega a tu favor</h4>
-    <ul>
-      <li><b>Una historia real que no se puede copiar.</b> Eres madre de un hijo autista y fundadora del proyecto. Esa credibilidad emocional es tu mayor activo en redes.</li>
-      <li><b>Un enfoque propio en tu marca personal.</b> Hablas de la regulación del niño a través de la madre (sistema nervioso, teoría polivagal), no de «autismo» en general. Es un hueco claro.</li>
-      <li><b>Un concepto de Neuro Match fácil de entender:</b> conectar a partir de lo que a cada uno le apasiona. Tiene base (el monotropismo), una web bien explicada y el foco puesto en la seguridad.</li>
-      <li><b>Activos que ya tienes:</b> 60 familias interesadas, un equipo con perfil técnico, un acercamiento con una universidad, vídeos previos y unos 600 seguidores en tu cuenta.</li>
-      <li><b>Sin prisa por monetizar</b>, así que podemos construir una base sólida antes de vender.</li>
-    </ul>
+    <div class="tiles">
+      <div class="tile"><b>Historia que no se copia</b><span>Madre de un hijo autista y fundadora. Tu mayor activo en redes.</span></div>
+      <div class="tile"><b>Enfoque propio</b><span>La regulación del niño a través de la madre. No es «otra cuenta de autismo».</span></div>
+      <div class="tile"><b>Idea fácil de entender</b><span>Conectar por lo que a cada uno le apasiona, con base científica y foco en la seguridad.</span></div>
+      <div class="tile"><b>Activos reales</b><span>60 familias interesadas, equipo técnico, una universidad cerca y unos 600 seguidores.</span></div>
+      <div class="tile"><b>Sin prisa por vender</b><span>Podemos construir una base sólida antes de monetizar.</span></div>
+    </div>
 
     <h4>Dónde hay que trabajar más</h4>
-    <ol>
-      <li><b>Una sola imagen y un solo mensaje.</b> Ahora la marca se ve dispersa: edades distintas en la web y en Instagram, «NeuroMatch» y «Neuro Match», dos dominios, dos logos y un estilo distinto en cada publicación. Es lo primero que hay que ordenar.</li>
-      <li><b>Constancia en vídeo.</b> El freno no es la cámara, es saber qué decir. Lo vamos a resolver con temas y guiones base en un formato sencillo que puedas repetir.</li>
-      <li><b>Las 60 familias.</b> Son un tesoro dormido. Hay que volver a hablarles y convertirlas en comunidad antes del lanzamiento.</li>
-      <li><b>El modelo de negocio.</b> Hay que poner por escrito qué es gratis para las familias y qué se cobra (por ejemplo a colegios, organizaciones o profesionales). Así encaja tu visión social con la de tus socios, y además lo piden los fondos.</li>
-      <li><b>El vídeo pitch.</b> Si tiene fecha de entrega, es lo más urgente.</li>
-      <li><b>Qué va en cada cuenta.</b> Tú eres la cara de las dos. Hay que definir qué cuenta tu marca personal y qué cuenta Neuro Match, para que se apoyen y no se repitan.</li>
-      <li><b>Credibilidad en la web.</b> Si los logos de aliados que aparecen son de ejemplo, conviene quitarlos y enseñar solo apoyos reales.</li>
+    <ol class="prio">
+      <li><span class="pill bad">Ya</span><div><b>Una sola imagen y un solo mensaje.</b> Edades distintas en la web y en Instagram, «NeuroMatch» y «Neuro Match», dos dominios, dos logos y un estilo distinto en cada publicación.</div></li>
+      <li><span class="pill bad">Ya</span><div><b>Constancia en vídeo.</b> El freno es saber qué decir. Lo resolvemos con temas y guiones base en un formato sencillo y repetible.</div></li>
+      <li><span class="pill bad">Ya</span><div><b>El vídeo pitch.</b> Si tiene fecha de entrega, es lo más urgente.</div></li>
+      <li><span class="pill mid">Pronto</span><div><b>Las 60 familias.</b> Un tesoro dormido: hay que volver a hablarles y convertirlas en comunidad antes del lanzamiento.</div></li>
+      <li><span class="pill mid">Pronto</span><div><b>El modelo de negocio.</b> Qué es gratis para las familias y qué se cobra (colegios, organizaciones, profesionales). Une tu visión social con la de tus socios y lo piden los fondos.</div></li>
+      <li><span class="pill mid">Pronto</span><div><b>Qué va en cada cuenta.</b> Eres la cara de las dos: hay que definir qué cuenta cada una para que se apoyen y no se repitan.</div></li>
+      <li><span class="pill low">Revisar</span><div><b>Credibilidad en la web.</b> Si los logos de aliados son de ejemplo, quitarlos y enseñar solo apoyos reales.</div></li>
     </ol>
 
-    <h4>Temas que tenemos que tratar, por orden</h4>
-    <ol>
-      <li>Neuro Match: identidad, mensaje único y vídeo pitch.</li>
-      <li>Reactivar a las familias y empezar a contar el proceso.</li>
-      <li>Tu marca personal: temas principales, bio y tu mentoría.</li>
-      <li>Más adelante, la campaña de lanzamiento de la app en 2027.</li>
-    </ol>
+    <h4>Temas que vamos a tratar, por orden</h4>
+    <div class="road">
+      <div class="rstep"><i>1</i><b>Neuro Match</b><span>Identidad, mensaje único y pitch</span></div>
+      <div class="rstep"><i>2</i><b>Comunidad</b><span>Reactivar familias y contar el proceso</span></div>
+      <div class="rstep"><i>3</i><b>Tu marca</b><span>Temas, bio y mentoría</span></div>
+      <div class="rstep"><i>4</i><b>Lanzamiento</b><span>Campaña de la app en 2027</span></div>
+    </div>
 
     <h3>Cómo lo podríamos ir enfocando (muy básico)</h3>
     <ol>
