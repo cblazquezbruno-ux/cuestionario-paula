@@ -103,6 +103,9 @@
   .resumen ul,.resumen ol{margin:0;padding-left:20px}
   .resumen li{margin:8px 0;line-height:1.5}
   .resumen .nota{margin:18px 0 6px}
+  .area{display:inline-block;margin-left:10px;padding:4px 10px;border-radius:999px;font-size:11.5px;letter-spacing:.04em;vertical-align:1px}
+  .a-mp{background:#E3EDE8;color:#2E5E5A}.a-nm{background:#E4E7F6;color:#33408F}.a-dos{background:#F5E8D6;color:#8A5A1F}.a-res{background:#ECE7DF;color:#5E6472}
+
   .diag{margin:30px 0 8px;padding:22px 20px;border-radius:16px;background:var(--ink);color:var(--paper)}
   .diag-k{margin:0 0 6px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mark);font-weight:600}
   .resumen .diag-t{font:600 22px/1.22 Fraunces,Georgia,serif;margin:0 0 8px;color:#fff}
@@ -196,6 +199,7 @@
     <ul>
       <li><b>Al final pulsas «Descargar informe»</b> y te sale un PDF con todo. Envíaselo a Bruno por WhatsApp y listo.</li>
       <li><b>Puedes dejarlo a medias</b> y seguir otro día desde el mismo enlace y el mismo móvil: lo que escribas se queda ahí.</li>
+      <li><b>Son dos cosas distintas:</b> tu marca personal y Neuro Match. Cada bloque lleva una etiqueta arriba (<span class="area a-mp" style="margin:0">Tu marca personal</span> <span class="area a-nm" style="margin:0">Neuro Match</span> <span class="area a-dos" style="margin:0">Para los dos proyectos</span>) para que sepas a qué estás respondiendo.</li>
       <li><b>Escribe como hablas.</b> Frases sueltas valen. Si te resulta más cómodo, dicta con el micrófono del teclado.</li>
       <li><b>Si algo no lo sabes</b>, pon «no lo sé» o sáltatelo. Nada es obligatorio.</li>
       <li><b>Primero verás un resumen</b> de lo que he recogido de ti y de tus proyectos, para que me corrijas lo que no esté bien.</li>
@@ -211,7 +215,7 @@
 
   <section class="step" data-step="1" hidden>
   <header class="step-head">
-    <p class="kicker">Bloque 1 de 9</p>
+    <p class="kicker">Bloque 1 de 9<span class="area a-res">Resumen</span></p>
     <h2>Lo que he visto hasta ahora</h2>
     
   </header>
@@ -332,7 +336,7 @@
 </section>
 <section class="step" data-step="2" hidden>
   <header class="step-head">
-    <p class="kicker">Bloque 2 de 9</p>
+    <p class="kicker">Bloque 2 de 9<span class="area a-dos">Para los dos proyectos</span></p>
     <h2>Tú, la base de todo</h2>
     <p class="lead">Lo que va a dar fuerza a los dos proyectos es tu historia y tu experiencia. Empezamos por ahí.</p>
   </header>
@@ -410,8 +414,8 @@
 </section>
 <section class="step" data-step="3" hidden>
   <header class="step-head">
-    <p class="kicker">Bloque 3 de 9</p>
-    <h2>Tu marca personal: a quién ayudas y cómo</h2>
+    <p class="kicker">Bloque 3 de 9<span class="area a-mp">Tu marca personal</span></p>
+    <h2>A quién ayudas y cómo</h2>
     <p class="lead">Con esto te monto la bio, el mensaje principal y el camino hacia tu mentoría.</p>
   </header>
   
@@ -467,37 +471,33 @@
   <label class="qlabel" for="f-redes_personal"><span class="num">21</span>Además de Instagram, ¿qué otras redes usas (YouTube, TikTok, LinkedIn…)? ¿En cuál te gustaría centrarte?</label>
   
   <textarea id="f-redes_personal" name="redes_personal" rows="3"></textarea>
-</div><div class="q">
-  <label class="qlabel" for="f-canvas_personal"><span class="num">22</span>Tu Canvas de Neuro Match: pega lo principal (el de tu marca personal ya lo tengo)</label>
-  <p class="hint" id="h-canvas_personal">Si está en papel, súbele una foto en el último bloque (Fotos) y pon «te lo subí».</p>
-  <textarea id="f-canvas_personal" name="canvas_personal" rows="3" aria-describedby="h-canvas_personal"></textarea>
 </div>
 </section>
 <section class="step" data-step="4" hidden>
   <header class="step-head">
-    <p class="kicker">Bloque 4 de 9</p>
-    <h2>Temas y contenido de tu marca</h2>
+    <p class="kicker">Bloque 4 de 9<span class="area a-mp">Tu marca personal</span></p>
+    <h2>Temas y contenido</h2>
     <p class="lead">Aquí salen los temas y los guiones base. Cuantas más ideas sueltes, más material tengo.</p>
   </header>
   
   <div class="q">
-  <label class="qlabel" for="f-temas"><span class="num">23</span>Además de lo que me contaste (las crisis, regular el sistema nervioso cuando la madre está desbordada, el vínculo), ¿de qué más podrías hablar?</label>
+  <label class="qlabel" for="f-temas"><span class="num">22</span>Además de lo que me contaste (las crisis, regular el sistema nervioso cuando la madre está desbordada, el vínculo), ¿de qué más podrías hablar?</label>
   <p class="hint" id="h-temas">Escribe todo lo que se te ocurra, un tema por línea.</p>
   <textarea id="f-temas" name="temas" rows="3" aria-describedby="h-temas"></textarea>
 </div><div class="q">
-  <label class="qlabel" for="f-preguntas_frecuentes"><span class="num">24</span>¿Qué preguntas te hacen siempre las madres o las familias?</label>
+  <label class="qlabel" for="f-preguntas_frecuentes"><span class="num">23</span>¿Qué preguntas te hacen siempre las madres o las familias?</label>
   
   <textarea id="f-preguntas_frecuentes" name="preguntas_frecuentes" rows="3"></textarea>
 </div><div class="q">
-  <label class="qlabel" for="f-mitos"><span class="num">25</span>¿Qué ideas o consejos que circulan sobre el autismo te parecen equivocados o te molestan?</label>
+  <label class="qlabel" for="f-mitos"><span class="num">24</span>¿Qué ideas o consejos que circulan sobre el autismo te parecen equivocados o te molestan?</label>
   <p class="hint" id="h-mitos">Las opiniones claras funcionan muy bien en redes.</p>
   <textarea id="f-mitos" name="mitos" rows="3" aria-describedby="h-mitos"></textarea>
 </div><div class="q">
-  <label class="qlabel" for="f-historias"><span class="num">26</span>Momentos o historias (tuyas o de familias, sin nombres) que podrías contar</label>
+  <label class="qlabel" for="f-historias"><span class="num">25</span>Momentos o historias (tuyas o de familias, sin nombres) que podrías contar</label>
   
   <textarea id="f-historias" name="historias" rows="3"></textarea>
 </div><fieldset class="q">
-  <legend class="qlabel"><span class="num">27</span>¿Qué formatos te ves haciendo?</legend>
+  <legend class="qlabel"><span class="num">26</span>¿Qué formatos te ves haciendo?</legend>
   <p class="hint">Puedes marcar varias.</p>
   <div class="chips">
     <label class="chip"><input type="checkbox" name="formatos[]" value="Hablar a cámara con un consejo corto"><span>Hablar a cámara con un consejo corto</span></label>
@@ -509,7 +509,7 @@
     <label class="chip"><input type="checkbox" name="formatos[]" value="Charlas o entrevistas con profesionales"><span>Charlas o entrevistas con profesionales</span></label>
   </div>
 </fieldset><fieldset class="q">
-  <legend class="qlabel"><span class="num">28</span>Tu personalidad ya la definiste: reflexiva, curiosa y compasiva. ¿Cómo quieres que suene al hablar?</legend>
+  <legend class="qlabel"><span class="num">27</span>Tu personalidad ya la definiste: reflexiva, curiosa y compasiva. ¿Cómo quieres que suene al hablar?</legend>
   
   <div class="chips">
     <label class="chip"><input type="radio" name="tono" value="Cercana, como una amiga que sabe"><span>Cercana, como una amiga que sabe</span></label>
@@ -518,7 +518,7 @@
     <label class="chip"><input type="radio" name="tono" value="Una mezcla"><span>Una mezcla</span></label>
   </div>
 </fieldset><fieldset class="q">
-  <legend class="qlabel"><span class="num">29</span>¿Y el humor?</legend>
+  <legend class="qlabel"><span class="num">28</span>¿Y el humor?</legend>
   
   <div class="chips">
     <label class="chip"><input type="radio" name="humor" value="Sí, me sale natural"><span>Sí, me sale natural</span></label>
@@ -526,75 +526,79 @@
     <label class="chip"><input type="radio" name="humor" value="Mejor no"><span>Mejor no</span></label>
   </div>
 </fieldset><div class="q">
-  <label class="qlabel" for="f-videos_prueba"><span class="num">30</span>Tus 3 vídeos de prueba: ¿los has grabado? ¿De qué iban y cómo te sentiste?</label>
+  <label class="qlabel" for="f-videos_prueba"><span class="num">29</span>Tus 3 vídeos de prueba: ¿los has grabado? ¿De qué iban y cómo te sentiste?</label>
   
   <textarea id="f-videos_prueba" name="videos_prueba" rows="3"></textarea>
 </div><div class="q">
-  <label class="qlabel" for="f-angulos"><span class="num">31</span>Tus 3 ángulos en borrador: «Cómo ___ sin ___», «Cómo ___ si eres ___», «El error que ___». Si se te ocurre alguno, escríbelo.</label>
+  <label class="qlabel" for="f-angulos"><span class="num">30</span>Tus 3 ángulos en borrador: «Cómo ___ sin ___», «Cómo ___ si eres ___», «El error que ___». Si se te ocurre alguno, escríbelo.</label>
   <p class="hint" id="h-angulos">Ej.: «Cómo mantener la calma en una crisis sin tener que saberlo todo».</p>
   <textarea id="f-angulos" name="angulos" rows="3" aria-describedby="h-angulos"></textarea>
 </div>
 </section>
 <section class="step" data-step="5" hidden>
   <header class="step-head">
-    <p class="kicker">Bloque 5 de 9</p>
-    <h2>Neuro Match: el proyecto</h2>
+    <p class="kicker">Bloque 5 de 9<span class="area a-nm">Neuro Match</span></p>
+    <h2>El proyecto</h2>
     <p class="lead">Quiero entender la plataforma como la vería una familia, para poder contarla en vídeo.</p>
   </header>
   
   <div class="q">
-  <label class="qlabel" for="f-usuarios"><span class="num">32</span>La web habla de miembros de 13 a 19 años y el Instagram de «niños y jóvenes». ¿Cuál es la franja de edad real? ¿Está abierta también a otras neurodivergencias además del autismo?</label>
+  <label class="qlabel" for="f-usuarios"><span class="num">31</span>La web habla de miembros de 13 a 19 años y el Instagram de «niños y jóvenes». ¿Cuál es la franja de edad real? ¿Está abierta también a otras neurodivergencias además del autismo?</label>
   
   <textarea id="f-usuarios" name="usuarios" rows="3"></textarea>
 </div><div class="q">
-  <label class="qlabel" for="f-ejemplo_match"><span class="num">33</span>Cuéntame un ejemplo inventado de principio a fin</label>
+  <label class="qlabel" for="f-ejemplo_match"><span class="num">32</span>Cuéntame un ejemplo inventado de principio a fin</label>
   <p class="hint" id="h-ejemplo_match">Ej.: «Tomás, 13 años, le apasionan los trenes. Su mamá lo registra, rellena… y la app lo conecta con…». Así entiendo la experiencia real.</p>
   <textarea id="f-ejemplo_match" name="ejemplo_match" rows="3" aria-describedby="h-ejemplo_match"></textarea>
 </div><div class="q">
-  <label class="qlabel" for="f-colectivos"><span class="num">34</span>Cuando dices que hace match con «un colectivo», ¿qué tipo de colectivo es?</label>
+  <label class="qlabel" for="f-colectivos"><span class="num">33</span>Cuando dices que hace match con «un colectivo», ¿qué tipo de colectivo es?</label>
   <p class="hint" id="h-colectivos">Clubes, fundaciones, colegios, grupos de un mismo interés…</p>
   <textarea id="f-colectivos" name="colectivos" rows="3" aria-describedby="h-colectivos"></textarea>
 </div><div class="q">
-  <label class="qlabel" for="f-problema"><span class="num">35</span>¿Qué problema le resuelve a la persona neurodivergente? ¿Y a su familia?</label>
+  <label class="qlabel" for="f-problema"><span class="num">34</span>¿Qué problema le resuelve a la persona neurodivergente? ¿Y a su familia?</label>
   
   <textarea id="f-problema" name="problema" rows="3"></textarea>
 </div><div class="q">
-  <label class="qlabel" for="f-validacion"><span class="num">36</span>La validación: ¿cuántas entrevistas habéis hecho, con quién y qué habéis aprendido?</label>
+  <label class="qlabel" for="f-validacion"><span class="num">35</span>La validación: ¿cuántas entrevistas habéis hecho, con quién y qué habéis aprendido?</label>
   <p class="hint" id="h-validacion">Lo que más se repetía y lo que más te sorprendió.</p>
   <textarea id="f-validacion" name="validacion" rows="3" aria-describedby="h-validacion"></textarea>
 </div><div class="q">
-  <label class="qlabel" for="f-familias"><span class="num">37</span>Las 60 familias interesadas: ¿cómo llegaron, qué se les dijo y se les ha vuelto a escribir desde entonces?</label>
+  <label class="qlabel" for="f-familias"><span class="num">36</span>Las 60 familias interesadas: ¿cómo llegaron, qué se les dijo y se les ha vuelto a escribir desde entonces?</label>
   
   <textarea id="f-familias" name="familias" rows="3"></textarea>
 </div><div class="q">
-  <label class="qlabel" for="f-plataforma"><span class="num">38</span>¿Qué funciona hoy en la web/app y qué falta para lanzar?</label>
+  <label class="qlabel" for="f-plataforma"><span class="num">37</span>¿Qué funciona hoy en la web/app y qué falta para lanzar?</label>
   
   <textarea id="f-plataforma" name="plataforma" rows="3"></textarea>
 </div><div class="q">
-  <label class="qlabel" for="f-lanzamiento"><span class="num">39</span>¿En qué mes del primer semestre de 2027 os gustaría lanzar? ¿Hay algo que condicione la fecha?</label>
+  <label class="qlabel" for="f-lanzamiento"><span class="num">38</span>¿En qué mes del primer semestre de 2027 os gustaría lanzar? ¿Hay algo que condicione la fecha?</label>
   <p class="hint" id="h-lanzamiento">Ej.: la resolución de un fondo, la universidad, que la plataforma esté lista…</p>
   <textarea id="f-lanzamiento" name="lanzamiento" rows="3" aria-describedby="h-lanzamiento"></textarea>
 </div><div class="q">
-  <label class="qlabel" for="f-competencia"><span class="num">40</span>Iniciativas parecidas que conozcas (nombre o enlace) y en qué se diferencia Neuro Match</label>
+  <label class="qlabel" for="f-competencia"><span class="num">39</span>Iniciativas parecidas que conozcas (nombre o enlace) y en qué se diferencia Neuro Match</label>
   
   <textarea id="f-competencia" name="competencia" rows="3"></textarea>
 </div>
 </section>
 <section class="step" data-step="6" hidden>
   <header class="step-head">
-    <p class="kicker">Bloque 6 de 9</p>
-    <h2>Neuro Match: negocio, fondos y equipo</h2>
+    <p class="kicker">Bloque 6 de 9<span class="area a-nm">Neuro Match</span></p>
+    <h2>Negocio, fondos y equipo</h2>
     <p class="lead">Esto me ayuda con el pitch y con qué contar en redes para dar credibilidad.</p>
   </header>
   
   <div class="q">
-  <label class="qlabel" for="f-modelo"><span class="num">41</span>¿Qué modelo de negocio tenéis hoy, aunque sea en borrador?</label>
+  <label class="qlabel" for="f-modelo"><span class="num">40</span>¿Qué modelo de negocio tenéis hoy, aunque sea en borrador?</label>
   <p class="hint" id="h-modelo">Quién paga, cuánto, qué es gratis, membresías, colegios o instituciones, la parte de mentores y profesionales…</p>
   <textarea id="f-modelo" name="modelo" rows="3" aria-describedby="h-modelo"></textarea>
 </div><div class="q">
-  <label class="qlabel" for="f-gratis_vs_pago"><span class="num">42</span>Para ti, ¿qué debería ser siempre gratis para las familias? ¿Y qué te parecería bien cobrar?</label>
+  <label class="qlabel" for="f-gratis_vs_pago"><span class="num">41</span>Para ti, ¿qué debería ser siempre gratis para las familias? ¿Y qué te parecería bien cobrar?</label>
   <p class="hint" id="h-gratis_vs_pago">Así buscamos un punto que os encaje a ti y a tus socios.</p>
   <textarea id="f-gratis_vs_pago" name="gratis_vs_pago" rows="3" aria-describedby="h-gratis_vs_pago"></textarea>
+</div><div class="q">
+  <label class="qlabel" for="f-canvas_personal"><span class="num">42</span>Tu Canvas de Neuro Match: pega lo principal (el de tu marca personal ya lo tengo)</label>
+  <p class="hint" id="h-canvas_personal">Si está en papel, súbele una foto en el último bloque (Fotos) y pon «te lo subí».</p>
+  <textarea id="f-canvas_personal" name="canvas_personal" rows="3" aria-describedby="h-canvas_personal"></textarea>
 </div><div class="q">
   <label class="qlabel" for="f-fondos"><span class="num">43</span>Fondos a los que estáis postulando: nombre, fecha límite y qué piden</label>
   <p class="hint" id="h-fondos">Sobre todo el del vídeo pitch: cuánto tiene que durar, cuándo se entrega y qué tiene que contar.</p>
@@ -643,8 +647,8 @@
 </section>
 <section class="step" data-step="7" hidden>
   <header class="step-head">
-    <p class="kicker">Bloque 7 de 9</p>
-    <h2>Neuro Match: redes e imagen</h2>
+    <p class="kicker">Bloque 7 de 9<span class="area a-nm">Neuro Match</span></p>
+    <h2>Redes e imagen</h2>
     <p class="lead">Para el plan de vídeos hasta el lanzamiento y para darle una vuelta a la imagen.</p>
   </header>
   
@@ -702,7 +706,7 @@
 </section>
 <section class="step" data-step="8" hidden>
   <header class="step-head">
-    <p class="kicker">Bloque 8 de 9</p>
+    <p class="kicker">Bloque 8 de 9<span class="area a-dos">Para los dos proyectos</span></p>
     <h2>Cómo encajan los dos y por dónde empezar</h2>
     <p class="lead">Último bloque. Con esto decido el plan ideal y el plan mínimo para que no te agobies.</p>
   </header>
@@ -758,7 +762,7 @@
 </section>
 <section class="step" data-step="9" hidden>
   <header class="step-head">
-    <p class="kicker">Bloque 9 de 9</p>
+    <p class="kicker">Bloque 9 de 9<span class="area a-dos">Para los dos proyectos</span></p>
     <h2>Tus fotos y documentos</h2>
     <p class="lead">En la llamada me dijiste que me ibas a pasar unas fotos por WhatsApp. Súbelas aquí y van dentro del informe que me mandas al final: tu Canvas, lo que tengas escrito a mano, el logo actual, logos que te gusten…</p>
   </header>
@@ -810,8 +814,8 @@
 (function(){
   var KEY = "cuestionario-paula-v1";
   var TOTAL = 9;
-  var LABELS = {"correcciones": "01. ¿Hay algo de este resumen que no sea así, que esté desactualizado o que quieras matizar?", "trabajo": "02. En tu Instagram pones «Coach Somática | Sistema Nervioso | Teoría Polivagal». ¿Qué formación tienes exactamente y a qué te dedicas hoy en tu trabajo?", "trabajo_publico": "03. ¿Puedes hablar de tu trabajo actual en redes?", "ya_hecho": "04. Lo que ya tienes hecho: ¿qué es «Sintonizando con sus Galaxias», qué hay en tu canal de YouTube, de dónde salen los vídeos con micrófono y qué son tus destacados (B connect, Insar 2022…)?", "historia": "05. ¿Qué parte de tu historia personal con la neurodivergencia quieres contar en público?", "hijo": "06. Tu hijo: ¿qué edad tiene y cuál es ese interés profundo o pasión que tiene?", "hijo_aparece": "07. ¿Cómo te sientes con que tu hijo aparezca en los vídeos?", "tiempo": "08. ¿Cuánto tiempo real a la semana puedes dedicar al contenido, sumando los dos proyectos?", "cuando_grabar": "09. ¿Qué días o momentos tienes para grabar?", "bloqueos": "10. ¿Qué es lo que más te frena al hacer un vídeo?", "material": "11. ¿Con qué cuentas para grabar?", "frase": "12. En tu cuaderno la frase quedó a medias: «Ayudo a madres y familias que quieren… a mejorar su relación con sus hijos autistas, gestionar el día a día con más calma y aumentar su bienestar…». ¿Cómo la terminarías? En una línea, como se la dirías a una madre.", "frases_literales": "13. ¿Qué frases te dicen esas madres, tal cual las dicen?", "mentoria": "14. Ya sé en qué consiste tu propuesta (mentoría neuroafirmativa + coaching somático). ¿Cómo es en la práctica?", "clientas": "15. ¿Has acompañado ya a alguna madre con este enfoque?", "resultados": "16. Si ya lo has hecho: ¿qué cambió en esas madres? ¿Tienes algún mensaje o testimonio?", "diferencial": "17. Tu diferencial lo explicas muy bien en el cuaderno, pero con palabras técnicas (soma, jerarquía del sistema nervioso…). Cuéntamelo como se lo dirías a una madre agotada en un audio de WhatsApp.", "no_quiero": "18. ¿Qué NO quieres ser o parecer en redes?", "objetivo_personal": "19. ¿Qué quieres conseguir con tu marca personal en los próximos 12 meses?", "objetivo_personal_detalle": "20. Si tuvieras que ponerle un número o una meta concreta, ¿cuál sería?", "redes_personal": "21. Además de Instagram, ¿qué otras redes usas (YouTube, TikTok, LinkedIn…)? ¿En cuál te gustaría centrarte?", "canvas_personal": "22. Tu Canvas de Neuro Match: pega lo principal (el de tu marca personal ya lo tengo)", "temas": "23. Además de lo que me contaste (las crisis, regular el sistema nervioso cuando la madre está desbordada, el vínculo), ¿de qué más podrías hablar?", "preguntas_frecuentes": "24. ¿Qué preguntas te hacen siempre las madres o las familias?", "mitos": "25. ¿Qué ideas o consejos que circulan sobre el autismo te parecen equivocados o te molestan?", "historias": "26. Momentos o historias (tuyas o de familias, sin nombres) que podrías contar", "formatos": "27. ¿Qué formatos te ves haciendo?", "tono": "28. Tu personalidad ya la definiste: reflexiva, curiosa y compasiva. ¿Cómo quieres que suene al hablar?", "humor": "29. ¿Y el humor?", "videos_prueba": "30. Tus 3 vídeos de prueba: ¿los has grabado? ¿De qué iban y cómo te sentiste?", "angulos": "31. Tus 3 ángulos en borrador: «Cómo ___ sin ___», «Cómo ___ si eres ___», «El error que ___». Si se te ocurre alguno, escríbelo.", "usuarios": "32. La web habla de miembros de 13 a 19 años y el Instagram de «niños y jóvenes». ¿Cuál es la franja de edad real? ¿Está abierta también a otras neurodivergencias además del autismo?", "ejemplo_match": "33. Cuéntame un ejemplo inventado de principio a fin", "colectivos": "34. Cuando dices que hace match con «un colectivo», ¿qué tipo de colectivo es?", "problema": "35. ¿Qué problema le resuelve a la persona neurodivergente? ¿Y a su familia?", "validacion": "36. La validación: ¿cuántas entrevistas habéis hecho, con quién y qué habéis aprendido?", "familias": "37. Las 60 familias interesadas: ¿cómo llegaron, qué se les dijo y se les ha vuelto a escribir desde entonces?", "plataforma": "38. ¿Qué funciona hoy en la web/app y qué falta para lanzar?", "lanzamiento": "39. ¿En qué mes del primer semestre de 2027 os gustaría lanzar? ¿Hay algo que condicione la fecha?", "competencia": "40. Iniciativas parecidas que conozcas (nombre o enlace) y en qué se diferencia Neuro Match", "modelo": "41. ¿Qué modelo de negocio tenéis hoy, aunque sea en borrador?", "gratis_vs_pago": "42. Para ti, ¿qué debería ser siempre gratis para las familias? ¿Y qué te parecería bien cobrar?", "fondos": "43. Fondos a los que estáis postulando: nombre, fecha límite y qué piden", "pitch_estado": "44. El vídeo pitch, ¿cómo va?", "universidad": "45. La universidad: ¿cuál es, en qué punto está ese acercamiento y qué apoyo os podría dar?", "colegios": "46. La web tiene un apartado para colegios y organizaciones. ¿Qué les ofrecéis? ¿Hay alguno interesado o en conversaciones?", "logos_web": "47. En la web aparecen EduSafe, InclusiveNet, NeuroPath y SocialGrow. ¿Son aliados reales o están de ejemplo?", "equipo": "48. El equipo: en la web salen Daniel Maturana (IA y producto) y Macarena Fritz (narrativa y alianzas). ¿Qué hace de verdad cada uno, incluida tú, y cuánto tiempo puede dedicarle?", "socios_chile": "49. ¿Cuándo vienen tus socios a Chile y cuánto tiempo se quedan?", "caras": "50. ¿Quién puede salir en los vídeos de Neuro Match?", "objetivo_redes_nm": "51. ¿Para qué queréis las redes de Neuro Match hasta el lanzamiento?", "publico_nm": "52. ¿A quién le hablan las redes de Neuro Match, por orden de importancia?", "hitos": "53. ¿Qué va a pasar en los próximos 3 a 6 meses que podamos contar?", "ideas_videos": "54. Ideas de vídeos que ya tengas para Neuro Match", "quien_lleva": "55. ¿Quién lleva hoy el Instagram de Neuro Match, quién diseña las publicaciones y quién tiene acceso a la web?", "dominio": "56. El nombre y la web: ¿«NeuroMatch» junto o «Neuro Match» separado? En unas publicaciones pone neuro-match.cl y en otras neuromatch.cl: ¿cuál es la buena?", "sensacion_marca": "57. Tres palabras de cómo quieres que se sienta Neuro Match", "colores": "58. Para tu marca ya elegiste verde bosque, verde agua y marfil. ¿Neuro Match debe compartir esos colores o tener los suyos? ¿Algún color que no quieras ni ver?", "logo_cambio": "59. Sobre el logo actual:", "logo_refs": "60. Logos o marcas que te gusten como referencia", "relacion": "61. ¿Cómo quieres que se relacionen tu marca personal y Neuro Match?", "prioridad": "62. Si en los próximos dos meses solo pudieras con uno, ¿cuál sería?", "ritmo_personal": "63. Ritmo realista para tu marca personal", "ritmo_nm": "64. Ritmo realista para Neuro Match", "fechas": "65. Fechas importantes de los próximos meses", "preocupacion": "66. ¿Qué es lo que más te preocupa ahora mismo de todo esto? ¿Qué tendrías que tener en la mano para quedarte tranquila?", "algo_mas": "67. ¿Algo más que quieras contarme?"};
-  var META = [{"title": "Lo que he visto hasta ahora", "keys": ["correcciones"]}, {"title": "Tú, la base de todo", "keys": ["trabajo", "trabajo_publico", "ya_hecho", "historia", "hijo", "hijo_aparece", "tiempo", "cuando_grabar", "bloqueos", "material"]}, {"title": "Tu marca personal: a quién ayudas y cómo", "keys": ["frase", "frases_literales", "mentoria", "clientas", "resultados", "diferencial", "no_quiero", "objetivo_personal", "objetivo_personal_detalle", "redes_personal", "canvas_personal"]}, {"title": "Temas y contenido de tu marca", "keys": ["temas", "preguntas_frecuentes", "mitos", "historias", "formatos", "tono", "humor", "videos_prueba", "angulos"]}, {"title": "Neuro Match: el proyecto", "keys": ["usuarios", "ejemplo_match", "colectivos", "problema", "validacion", "familias", "plataforma", "lanzamiento", "competencia"]}, {"title": "Neuro Match: negocio, fondos y equipo", "keys": ["modelo", "gratis_vs_pago", "fondos", "pitch_estado", "universidad", "colegios", "logos_web", "equipo", "socios_chile", "caras"]}, {"title": "Neuro Match: redes e imagen", "keys": ["objetivo_redes_nm", "publico_nm", "hitos", "ideas_videos", "quien_lleva", "dominio", "sensacion_marca", "colores", "logo_cambio", "logo_refs"]}, {"title": "Cómo encajan los dos y por dónde empezar", "keys": ["relacion", "prioridad", "ritmo_personal", "ritmo_nm", "fechas", "preocupacion", "algo_mas"]}];
+  var LABELS = {"correcciones": "01. ¿Hay algo de este resumen que no sea así, que esté desactualizado o que quieras matizar?", "trabajo": "02. En tu Instagram pones «Coach Somática | Sistema Nervioso | Teoría Polivagal». ¿Qué formación tienes exactamente y a qué te dedicas hoy en tu trabajo?", "trabajo_publico": "03. ¿Puedes hablar de tu trabajo actual en redes?", "ya_hecho": "04. Lo que ya tienes hecho: ¿qué es «Sintonizando con sus Galaxias», qué hay en tu canal de YouTube, de dónde salen los vídeos con micrófono y qué son tus destacados (B connect, Insar 2022…)?", "historia": "05. ¿Qué parte de tu historia personal con la neurodivergencia quieres contar en público?", "hijo": "06. Tu hijo: ¿qué edad tiene y cuál es ese interés profundo o pasión que tiene?", "hijo_aparece": "07. ¿Cómo te sientes con que tu hijo aparezca en los vídeos?", "tiempo": "08. ¿Cuánto tiempo real a la semana puedes dedicar al contenido, sumando los dos proyectos?", "cuando_grabar": "09. ¿Qué días o momentos tienes para grabar?", "bloqueos": "10. ¿Qué es lo que más te frena al hacer un vídeo?", "material": "11. ¿Con qué cuentas para grabar?", "frase": "12. En tu cuaderno la frase quedó a medias: «Ayudo a madres y familias que quieren… a mejorar su relación con sus hijos autistas, gestionar el día a día con más calma y aumentar su bienestar…». ¿Cómo la terminarías? En una línea, como se la dirías a una madre.", "frases_literales": "13. ¿Qué frases te dicen esas madres, tal cual las dicen?", "mentoria": "14. Ya sé en qué consiste tu propuesta (mentoría neuroafirmativa + coaching somático). ¿Cómo es en la práctica?", "clientas": "15. ¿Has acompañado ya a alguna madre con este enfoque?", "resultados": "16. Si ya lo has hecho: ¿qué cambió en esas madres? ¿Tienes algún mensaje o testimonio?", "diferencial": "17. Tu diferencial lo explicas muy bien en el cuaderno, pero con palabras técnicas (soma, jerarquía del sistema nervioso…). Cuéntamelo como se lo dirías a una madre agotada en un audio de WhatsApp.", "no_quiero": "18. ¿Qué NO quieres ser o parecer en redes?", "objetivo_personal": "19. ¿Qué quieres conseguir con tu marca personal en los próximos 12 meses?", "objetivo_personal_detalle": "20. Si tuvieras que ponerle un número o una meta concreta, ¿cuál sería?", "redes_personal": "21. Además de Instagram, ¿qué otras redes usas (YouTube, TikTok, LinkedIn…)? ¿En cuál te gustaría centrarte?", "temas": "22. Además de lo que me contaste (las crisis, regular el sistema nervioso cuando la madre está desbordada, el vínculo), ¿de qué más podrías hablar?", "preguntas_frecuentes": "23. ¿Qué preguntas te hacen siempre las madres o las familias?", "mitos": "24. ¿Qué ideas o consejos que circulan sobre el autismo te parecen equivocados o te molestan?", "historias": "25. Momentos o historias (tuyas o de familias, sin nombres) que podrías contar", "formatos": "26. ¿Qué formatos te ves haciendo?", "tono": "27. Tu personalidad ya la definiste: reflexiva, curiosa y compasiva. ¿Cómo quieres que suene al hablar?", "humor": "28. ¿Y el humor?", "videos_prueba": "29. Tus 3 vídeos de prueba: ¿los has grabado? ¿De qué iban y cómo te sentiste?", "angulos": "30. Tus 3 ángulos en borrador: «Cómo ___ sin ___», «Cómo ___ si eres ___», «El error que ___». Si se te ocurre alguno, escríbelo.", "usuarios": "31. La web habla de miembros de 13 a 19 años y el Instagram de «niños y jóvenes». ¿Cuál es la franja de edad real? ¿Está abierta también a otras neurodivergencias además del autismo?", "ejemplo_match": "32. Cuéntame un ejemplo inventado de principio a fin", "colectivos": "33. Cuando dices que hace match con «un colectivo», ¿qué tipo de colectivo es?", "problema": "34. ¿Qué problema le resuelve a la persona neurodivergente? ¿Y a su familia?", "validacion": "35. La validación: ¿cuántas entrevistas habéis hecho, con quién y qué habéis aprendido?", "familias": "36. Las 60 familias interesadas: ¿cómo llegaron, qué se les dijo y se les ha vuelto a escribir desde entonces?", "plataforma": "37. ¿Qué funciona hoy en la web/app y qué falta para lanzar?", "lanzamiento": "38. ¿En qué mes del primer semestre de 2027 os gustaría lanzar? ¿Hay algo que condicione la fecha?", "competencia": "39. Iniciativas parecidas que conozcas (nombre o enlace) y en qué se diferencia Neuro Match", "modelo": "40. ¿Qué modelo de negocio tenéis hoy, aunque sea en borrador?", "gratis_vs_pago": "41. Para ti, ¿qué debería ser siempre gratis para las familias? ¿Y qué te parecería bien cobrar?", "canvas_personal": "42. Tu Canvas de Neuro Match: pega lo principal (el de tu marca personal ya lo tengo)", "fondos": "43. Fondos a los que estáis postulando: nombre, fecha límite y qué piden", "pitch_estado": "44. El vídeo pitch, ¿cómo va?", "universidad": "45. La universidad: ¿cuál es, en qué punto está ese acercamiento y qué apoyo os podría dar?", "colegios": "46. La web tiene un apartado para colegios y organizaciones. ¿Qué les ofrecéis? ¿Hay alguno interesado o en conversaciones?", "logos_web": "47. En la web aparecen EduSafe, InclusiveNet, NeuroPath y SocialGrow. ¿Son aliados reales o están de ejemplo?", "equipo": "48. El equipo: en la web salen Daniel Maturana (IA y producto) y Macarena Fritz (narrativa y alianzas). ¿Qué hace de verdad cada uno, incluida tú, y cuánto tiempo puede dedicarle?", "socios_chile": "49. ¿Cuándo vienen tus socios a Chile y cuánto tiempo se quedan?", "caras": "50. ¿Quién puede salir en los vídeos de Neuro Match?", "objetivo_redes_nm": "51. ¿Para qué queréis las redes de Neuro Match hasta el lanzamiento?", "publico_nm": "52. ¿A quién le hablan las redes de Neuro Match, por orden de importancia?", "hitos": "53. ¿Qué va a pasar en los próximos 3 a 6 meses que podamos contar?", "ideas_videos": "54. Ideas de vídeos que ya tengas para Neuro Match", "quien_lleva": "55. ¿Quién lleva hoy el Instagram de Neuro Match, quién diseña las publicaciones y quién tiene acceso a la web?", "dominio": "56. El nombre y la web: ¿«NeuroMatch» junto o «Neuro Match» separado? En unas publicaciones pone neuro-match.cl y en otras neuromatch.cl: ¿cuál es la buena?", "sensacion_marca": "57. Tres palabras de cómo quieres que se sienta Neuro Match", "colores": "58. Para tu marca ya elegiste verde bosque, verde agua y marfil. ¿Neuro Match debe compartir esos colores o tener los suyos? ¿Algún color que no quieras ni ver?", "logo_cambio": "59. Sobre el logo actual:", "logo_refs": "60. Logos o marcas que te gusten como referencia", "relacion": "61. ¿Cómo quieres que se relacionen tu marca personal y Neuro Match?", "prioridad": "62. Si en los próximos dos meses solo pudieras con uno, ¿cuál sería?", "ritmo_personal": "63. Ritmo realista para tu marca personal", "ritmo_nm": "64. Ritmo realista para Neuro Match", "fechas": "65. Fechas importantes de los próximos meses", "preocupacion": "66. ¿Qué es lo que más te preocupa ahora mismo de todo esto? ¿Qué tendrías que tener en la mano para quedarte tranquila?", "algo_mas": "67. ¿Algo más que quieras contarme?"};
+  var META = [{"title": "Lo que he visto hasta ahora", "keys": ["correcciones"]}, {"title": "Para los dos proyectos · Tú, la base de todo", "keys": ["trabajo", "trabajo_publico", "ya_hecho", "historia", "hijo", "hijo_aparece", "tiempo", "cuando_grabar", "bloqueos", "material"]}, {"title": "Tu marca personal · A quién ayudas y cómo", "keys": ["frase", "frases_literales", "mentoria", "clientas", "resultados", "diferencial", "no_quiero", "objetivo_personal", "objetivo_personal_detalle", "redes_personal"]}, {"title": "Tu marca personal · Temas y contenido", "keys": ["temas", "preguntas_frecuentes", "mitos", "historias", "formatos", "tono", "humor", "videos_prueba", "angulos"]}, {"title": "Neuro Match · El proyecto", "keys": ["usuarios", "ejemplo_match", "colectivos", "problema", "validacion", "familias", "plataforma", "lanzamiento", "competencia"]}, {"title": "Neuro Match · Negocio, fondos y equipo", "keys": ["modelo", "gratis_vs_pago", "canvas_personal", "fondos", "pitch_estado", "universidad", "colegios", "logos_web", "equipo", "socios_chile", "caras"]}, {"title": "Neuro Match · Redes e imagen", "keys": ["objetivo_redes_nm", "publico_nm", "hitos", "ideas_videos", "quien_lleva", "dominio", "sensacion_marca", "colores", "logo_cambio", "logo_refs"]}, {"title": "Para los dos proyectos · Cómo encajan los dos y por dónde empezar", "keys": ["relacion", "prioridad", "ritmo_personal", "ritmo_nm", "fechas", "preocupacion", "algo_mas"]}];
   var BACKUP = "https://cuestionario-paula-neuromatch.netlify.app/";
   var form = document.getElementById("form");
   var $ = function(id){ return document.getElementById(id); };
