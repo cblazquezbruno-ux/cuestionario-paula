@@ -61,6 +61,13 @@
   .btn-save{display:block;width:100%;padding:19px 22px;font:600 18px/1 Figtree,sans-serif;border-radius:14px;
     background:var(--accent);color:#fff;border:0;cursor:pointer}
   .btn-save:disabled{opacity:.6}
+  .reset{background:none;border:1px solid var(--line);border-radius:999px;padding:7px 11px;font:600 12.5px/1 Figtree,sans-serif;color:var(--ink);cursor:pointer;white-space:nowrap}
+  .reset.warn{background:var(--err);border-color:var(--err);color:#fff}
+  .saved{min-width:0}
+  .resume-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .btn-mini{font:600 15px/1 Figtree,sans-serif;padding:12px 16px;border-radius:10px;border:0;background:var(--ink);color:var(--paper);cursor:pointer}
+  .btn-mini.warn{background:var(--err)!important;color:#fff!important;border-color:var(--err)!important}
+  .btn-mini.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
   .btn-share{display:block;width:100%;margin-top:10px;padding:17px 22px;font:600 17px/1 Figtree,sans-serif;border-radius:14px;background:transparent;color:var(--accent);border:1.5px solid var(--accent);cursor:pointer}
   .save-status{margin:10px 0 0;text-align:center;font-size:14.5px;color:var(--soft);min-height:22px}
   .save-status.ok{color:var(--accent)} .save-status.err{color:var(--err)}
@@ -146,6 +153,7 @@
   <span class="brand">Bruno</span>
   <div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div>
   <span class="saved" id="saved"></span>
+  <button type="button" class="reset" id="btn-reset">Volver a empezar</button>
 </div></div>
 
 
@@ -170,6 +178,10 @@
     </ul>
     <p>Son 9 bloques cortos. Calcula unos 30–40 minutos, mejor con calma.</p>
     <p class="sign">Bruno</p>
+    <div id="resume" class="aviso hidden">
+      <b>Ya habías empezado el cuestionario en este móvil.</b> ¿Qué quieres hacer?
+      <div class="resume-btns"><button type="button" class="btn-mini" id="btn-continuar">Continuar por donde iba</button><button type="button" class="btn-mini sec" id="btn-cero">Volver a empezar</button></div>
+    </div>
   </section>
 
   <section class="step" data-step="1" hidden>
@@ -708,6 +720,7 @@
       <p class="save-status" id="final-status" aria-live="polite"></p>
     </div>
     <p>Tus respuestas siguen guardadas en este móvil. Si luego cambias algo, vuelve aquí y descarga el informe otra vez.</p>
+    <p><button type="button" class="reset" id="btn-reset2">Volver a empezar (borra todo)</button></p>
     <div id="send-err" class="msg err hidden">
       No se ha podido crear el PDF. <button type="button" class="linkbtn" id="copy-all">Copia tus respuestas</button> y pégamelas por WhatsApp.
     </div>
@@ -768,8 +781,9 @@
       else if (el.type === "radio") el.checked = (v === el.value);
       else el.value = v || "";
     });
-    if (typeof st.step === "number" && st.step > 0 && st.step <= TOTAL + 1) current = st.step;
+    if (typeof st.step === "number" && st.step > 0 && st.step <= TOTAL + 1) savedStep = st.step;
   }
+  var savedStep = 0;
   function grow(el){ el.style.height = "auto"; el.style.height = (el.scrollHeight + 2) + "px"; }
   function filled(v){ return Array.isArray(v) ? v.length > 0 : !!(v && String(v).trim()); }
   function answered(){
@@ -974,6 +988,26 @@
         .catch(function(){});
     } catch(e){ $("send-err").classList.remove("hidden"); }
   });
+  function wipe(){
+    try { localStorage.removeItem(KEY); } catch(e){}
+    idb("readwrite", function(st){ st.clear(); }).catch(function(){});
+    fotos = []; renderFotos(); form.reset();
+    Array.prototype.forEach.call(form.querySelectorAll("textarea"), function(t){ t.value = ""; t.style.height = ""; });
+    var h = document.querySelector(".up-hint"); if (h) h.textContent = "Puedes subir varias de una vez y volver a este bloque cuando quieras.";
+    st.textContent = ""; savedStep = 0; $("resume").classList.add("hidden"); current = 0; show(0);
+  }
+  ["btn-reset", "btn-reset2"].forEach(function(id){
+    var b = $(id), timer, label = b.textContent;
+    b.addEventListener("click", function(){
+      if (!b.classList.contains("warn")){
+        b.classList.add("warn"); b.textContent = "¿Seguro? Toca otra vez y se borra todo";
+        clearTimeout(timer); timer = setTimeout(function(){ b.classList.remove("warn"); b.textContent = label; }, 4000);
+        return;
+      }
+      clearTimeout(timer); b.classList.remove("warn"); b.textContent = label; wipe();
+    });
+  });
+
   $("copy-all").addEventListener("click", function(){
     var b = this, txtAll = asText(clean(collect()));
     function ok(){ b.textContent = "Copiadas ✓"; }
@@ -989,7 +1023,17 @@
 
   restore();
   loadFotos();
-  show(current);
+  show(0);
+  if (savedStep > 0 && answered().done > 0){
+    $("resume").classList.remove("hidden"); next.style.display = "none";
+    lsSet(KEY, JSON.stringify({step: savedStep, data: collect()}));
+  }
+  $("btn-continuar").addEventListener("click", function(){ $("resume").classList.add("hidden"); show(savedStep); });
+  $("btn-cero").addEventListener("click", function(){
+    var b = this;
+    if (!b.classList.contains("warn")){ b.classList.add("warn"); b.textContent = "¿Seguro? Toca otra vez y se borra todo"; return; }
+    b.classList.remove("warn"); b.textContent = "Volver a empezar"; wipe();
+  });
 })();
 
 </script>
