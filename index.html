@@ -776,7 +776,7 @@
     <p id="left-intro" class="empty-list">Si quieres, vuelve atrás y completa alguna de las que dejaste en blanco. Si no, descárgalo tal cual: con lo que haya trabajo.</p>
     <div class="savebar">
       <button type="button" class="btn-save" id="btn-pdf">Descargar informe (PDF)</button>
-      <button type="button" class="btn-share hidden" id="btn-share">Enviar a Bruno por WhatsApp</button>
+      <button type="button" class="btn-share hidden" id="btn-share">Enviar a Bruno</button>
       <p class="save-status" id="final-status" aria-live="polite"></p>
     </div>
     <p>Tus respuestas siguen guardadas en este móvil. Si luego cambias algo, vuelve aquí y descarga el informe otra vez.</p>
@@ -1037,7 +1037,10 @@
   var share = $("btn-share");
   try {
     var probe = new File(["x"], "x.pdf", {type: "application/pdf"});
-    if (navigator.canShare && navigator.canShare({files: [probe]})) share.classList.remove("hidden");
+    if (navigator.canShare && navigator.canShare({files: [probe]})){
+      share.className = "btn-save"; $("btn-pdf").className = "btn-share";
+      share.parentNode.insertBefore(share, $("btn-pdf"));
+    }
   } catch(e){}
   share.addEventListener("click", function(){
     saveLocal();
