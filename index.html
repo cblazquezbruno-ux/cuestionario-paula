@@ -161,7 +161,7 @@
     <h1>Vamos a ordenarlo todo, paso a paso</h1>
     <p>Con lo que me contaste en la llamada ya tengo mucho. Esto es lo que me falta para montarte la estructura de tu marca personal y de Neuro Match: temas, guiones base, bio, un plan ideal y un plan mínimo para que no te agobies.</p>
     <ul>
-      <li><b>Al final pulsas «Descargar informe»</b> y te sale un PDF con todo. Me lo mandas por WhatsApp y listo.</li>
+      <li><b>Al final pulsas «Descargar informe»</b> y te sale un PDF con todo. Envíaselo a Bruno por WhatsApp y listo.</li>
       <li><b>Puedes dejarlo a medias</b> y seguir otro día desde el mismo enlace y el mismo móvil: lo que escribas se queda ahí.</li>
       <li><b>Escribe como hablas.</b> Frases sueltas valen. Si te resulta más cómodo, dicta con el micrófono del teclado.</li>
       <li><b>Si algo no lo sabes</b>, pon «no lo sé» o sáltatelo. Nada es obligatorio.</li>
@@ -694,7 +694,7 @@
     <header class="step-head">
       <p class="kicker">Último paso</p>
       <h2>¡Ya está! Descarga tu informe</h2>
-      <p class="lead">Se crea un PDF con todas tus respuestas y tus fotos. Mándamelo por WhatsApp o por correo.</p>
+      <p class="lead">Descarga el PDF con todas tus respuestas y tus fotos y envíaselo a Bruno por WhatsApp.</p>
     </header>
     <div class="stats">
       <div><b id="st-done">0</b><small>respondidas</small></div>
@@ -704,7 +704,7 @@
     <p id="left-intro" class="empty-list">Si quieres, vuelve atrás y completa alguna de las que dejaste en blanco. Si no, descárgalo tal cual: con lo que haya trabajo.</p>
     <div class="savebar">
       <button type="button" class="btn-save" id="btn-pdf">Descargar informe (PDF)</button>
-      <button type="button" class="btn-share hidden" id="btn-share">Enviar directamente a Bruno</button>
+      <button type="button" class="btn-share hidden" id="btn-share">Enviar a Bruno por WhatsApp</button>
       <p class="save-status" id="final-status" aria-live="polite"></p>
     </div>
     <p>Tus respuestas siguen guardadas en este móvil. Si luego cambias algo, vuelve aquí y descarga el informe otra vez.</p>
@@ -952,7 +952,7 @@
     setTimeout(function(){
       try {
         buildPDF().save(filename());
-        st.className = "save-status ok"; st.textContent = "Informe descargado ✓. Ahora mándamelo por WhatsApp o por correo.";
+        st.className = "save-status ok"; st.textContent = "Informe descargado ✓. Ahora envíaselo a Bruno por WhatsApp.";
         backup();
       } catch(e){
         $("send-err").classList.remove("hidden"); st.textContent = "";
